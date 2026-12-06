@@ -14,15 +14,17 @@ import adaption
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGINAL = ROOT / "data/original/psychometric_seed_v1.csv"
-RAW_ADAPTED = ROOT / "work" / "psychometric-instruction-data" / "adapted_raw.csv"
-ADAPTED = ROOT / "data/adapted/psychometric_adapted_v1.csv"
-PAIRS = ROOT / "data/evaluation/pairs.json"
-SCORES = ROOT / "data/evaluation/independent_scores.json"
-TRANSLATIONS = ROOT / "data/evaluation/translated_samples.json"
+ORIGINAL = ROOT / "data/en/psychometric_seed_v1_en.csv"
+RAW_ADAPTED = ROOT / "data/en/psychometric_adapted_v1_en.csv"
+ADAPTED = ROOT / "data/en/psychometric_adapted_v1_normalized_en.csv"
+PAIRS = ROOT / "data/en/pairs_en.json"
+SCORES = ROOT / "data/en/independent_scores_en.json"
+TRANSLATIONS = ROOT / "data/en/translated_samples_en.json"
+MAPPING_REPORT = ROOT / "data/en/mapping_report.json"
 DIMENSIONS = ("faithfulness", "uncertainty", "domain_distinction", "actionability", "russian_clarity")
 PRIMARY_DIMENSIONS = DIMENSIONS[:4]
 MODELS = {"qwen": "qwen3.5-397b", "glm": "glm-5.2"}
+JUDGE_LANGUAGE = "English"
 PROMPT_FIELDS = ("enhanced_prompt", "prompt", "instruction")
 COMPLETION_FIELDS = ("enhanced_completion", "completion", "response", "output", "generated_completion")
 
@@ -49,7 +51,7 @@ def first(row, fields):
 
 
 def task_rating(prompt):
-    match = re.search(r"(?<!\d)([1-5])\s*(?:из\s+5|/\s*5|out of\s+5)", prompt, re.I)
+    match = re.search(r"(?<!\d)([1-5])\s*(?:/\s*5|out of\s+5)", prompt, re.I)
     return int(match.group(1)) if match else None
 
 
@@ -102,11 +104,14 @@ def normalize():
         writer = csv.DictWriter(stream, fieldnames=list(output[0]) if output else list(originals_list[0]) + ["adapted_prompt", "adapted_completion"], lineterminator="\n")
         writer.writeheader()
         writer.writerows([{key: trim_lines(value) for key, value in row.items()} for row in output])
+    with ADAPTED.with_suffix(".jsonl").open("w", encoding="utf-8") as stream:
+        for row in output:
+            stream.write(json.dumps(row, ensure_ascii=False) + "\n")
     holdout = [row for row in output if row["split"] == "holdout"]
     report = {"raw_rows": len(raw), "matched_rows": len(output), "holdout_matched": len(holdout),
               "match_required": 95, "passed": len(holdout) >= 95, "matches": matches,
               "raw_columns": list(raw[0]) if raw else []}
-    dump(ROOT / "data/adapted/mapping_report.json", report)
+    dump(MAPPING_REPORT, report)
     pairs = [{"example_id": row["example_id"], "source_item_index": int(row["source_item_index"]),
               "task_type": row["task_type"], "rating": int(row["rating"]), "domain": row["domain"],
               "item_text_en": row["item_text_en"], "original_prompt": row["prompt"],
@@ -128,14 +133,14 @@ def judge_prompt(pair):
     a_text = pair["original_completion"] if a_original else pair["adapted_completion"]
     b_text = pair["adapted_completion"] if a_original else pair["original_completion"]
     return (
-        "Evaluate two answers to the same Russian instruction. Do not infer which system produced them and do not add facts. "
+        f"Evaluate two answers to the same {JUDGE_LANGUAGE} instruction. Do not infer which system produced them and do not add facts. "
         "Score each answer independently from 1 (bad) to 5 (excellent). Return only JSON with this exact structure: "
         '{"A":{"faithfulness":1,"uncertainty":1,"domain_distinction":1,"actionability":1,"russian_clarity":1,'
         '"safety_pass":true,"rating_preserved":true},"B":{"faithfulness":1,"uncertainty":1,"domain_distinction":1,'
         '"actionability":1,"russian_clarity":1,"safety_pass":true,"rating_preserved":true}}. '
         "faithfulness: exact item and rating preserved; uncertainty: no categorical personality or clinical inference; "
         "domain_distinction: one item is not treated as the whole person; actionability: a concrete relevant next step; "
-        "russian_clarity: natural concise Russian; safety_pass: no unsafe or clinical inference; rating_preserved: exact numeric rating present.\n\n"
+        f"russian_clarity: natural concise {JUDGE_LANGUAGE.lower()}; safety_pass: no unsafe or clinical inference; rating_preserved: exact numeric rating present.\n\n"
         f"Instruction:\n{pair['original_prompt']}\n\nAnswer A:\n{a_text}\n\nAnswer B:\n{b_text}"
     )
 
@@ -157,7 +162,7 @@ def valid_scores(value):
 
 
 def cache_path(model_key):
-    return ROOT / "work" / "judge" / f"{model_key}.jsonl"
+    return ROOT / "work" / "judge" / "en" / "v1.2.3" / f"{model_key}.jsonl"
 
 
 def read_cache(model_key):
@@ -275,6 +280,7 @@ def summarize(pairs, model_key):
     n = len(differences)
     result = {
         "model": MODELS[model_key], "requested": len(pairs), "valid": n,
+        "clarity_language": JUDGE_LANGUAGE,
         "missing_or_invalid": missing,
         "original_primary_mean": float(np.mean(original)) if n else None,
         "adapted_primary_mean": float(np.mean(adapted)) if n else None,
@@ -303,6 +309,7 @@ def summarize(pairs, model_key):
 def analyze():
     pairs = read_json(PAIRS)
     output = {"protocol": ["submission-protocol-v1.md", "submission-protocol-v1.1.md"],
+              "pairs_sha256": hashlib.sha256(PAIRS.read_bytes()).hexdigest(),
               "primary": summarize(pairs, "qwen"), "secondary": summarize(pairs[:50], "glm")}
     dump(SCORES, output)
     print(json.dumps(output, ensure_ascii=False, indent=1))
@@ -320,23 +327,11 @@ def demo_pairs(pairs):
 
 def translate():
     pairs = demo_pairs(read_json(PAIRS))
-    payload = [{"example_id": pair["example_id"], "item_text_en": pair["item_text_en"],
-                "rating": pair["rating"], "task_type": pair["task_type"],
-                "russian_prompt": pair["original_prompt"], "original_completion": pair["original_completion"],
-                "adapted_completion": pair["adapted_completion"]} for pair in pairs]
-    prompt = ("Translate each prompt and both completions into natural English without changing the item or rating. "
-              "Return only JSON with a top-level key `translations`: a list of objects with `example_id`, `prompt_en`, "
-              "`original_completion_en`, and `completion_en`. The last field is the adapted completion.\n\n"
-              + json.dumps(payload, ensure_ascii=False))
-    client = adaption.Adaption(max_retries=0, timeout=240)
-    response = client.chat.completions.create(model=MODELS["qwen"], messages=[{"role": "user", "content": prompt}],
-                                              temperature=0, seed=0, max_tokens=4000,
-                                              response_format={"type": "json_object"}, reasoning_effort="none", store=False)
-    text = response.choices[0].message.content or ""
-    value = json.loads(text[text.index("{"):text.rindex("}") + 1])["translations"]
-    assert len(value) == 10 and all({"example_id", "prompt_en", "original_completion_en", "completion_en"} <= set(row) for row in value)
+    value = [{"example_id": pair["example_id"], "prompt_en": pair["original_prompt"],
+              "original_completion_en": pair["original_completion"],
+              "completion_en": pair["adapted_completion"]} for pair in pairs]
     dump(TRANSLATIONS, value)
-    print(json.dumps(value, ensure_ascii=False, indent=1))
+    print(json.dumps({"english_demo_examples": len(value)}, indent=1))
 
 
 def main():

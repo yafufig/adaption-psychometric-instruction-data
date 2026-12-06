@@ -13,10 +13,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "qwen3.5-397b"
-BATCH_SIZE = 20
+BATCH_SIZES = {"original": 20, "adapted": 5}
 INPUTS = {
-    "original": (ROOT / "data/original/psychometric_seed_v1.csv", ROOT / "data/en/psychometric_seed_v1_en.csv"),
-    "adapted": (ROOT / "data/adapted/psychometric_adapted_v1.csv", ROOT / "data/en/psychometric_adapted_v1_en.csv"),
+    "original": (ROOT / "work/source-language/original/psychometric_seed_v1.csv", ROOT / "data/en/psychometric_seed_v1_en.csv", "data/original/psychometric_seed_v1.csv"),
+    "adapted": (ROOT / "work/source-language/adapted/psychometric_adapted_v1.csv", ROOT / "data/en/psychometric_adapted_v1_en.csv", "data/adapted/psychometric_adapted_v1.csv"),
 }
 MANIFEST = ROOT / "data/en/normalized_translation_manifest.json"
 
@@ -55,7 +55,7 @@ def parse_response(text, rows):
 
 
 def translate(kind):
-    source, target = INPUTS[kind]
+    source, target, recorded_source = INPUTS[kind]
     rows = read_rows(source)
     cache_dir = ROOT / "work" / "translation_batches" / kind
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -63,14 +63,15 @@ def translate(kind):
     lock = threading.Lock()
     bucket_lock = threading.Lock()
     next_call = [time.time()]
-    batches = [rows[index:index + BATCH_SIZE] for index in range(0, len(rows), BATCH_SIZE)]
+    batch_size = BATCH_SIZES[kind]
+    batches = [rows[index:index + batch_size] for index in range(0, len(rows), batch_size)]
 
     def call(index_batch):
         index, batch = index_batch
         cache_file = cache_dir / f"{index:03d}.json"
         if cache_file.exists():
             return json.loads(cache_file.read_text())
-        record = {"batch": index, "translations": None, "attempts": []}
+        record = {"batch": index, "batch_size": batch_size, "translations": None, "attempts": []}
         for seed in (0, 1, 2):
             for retry in range(12):
                 with bucket_lock:
@@ -84,8 +85,10 @@ def translate(kind):
                         reasoning_effort="none", store=False)
                     break
                 except adaption.RateLimitError:
+                    print(json.dumps({"kind": kind, "batch": index, "error": "rate_limit", "retry": retry}), flush=True)
                     time.sleep(5 + np.random.rand() * 5)
-                except Exception:
+                except Exception as error:
+                    print(json.dumps({"kind": kind, "batch": index, "error": type(error).__name__, "retry": retry}), flush=True)
                     time.sleep(min(60, 2 ** min(retry, 5) + np.random.rand()))
             else:
                 record["error"] = "api"
@@ -99,9 +102,11 @@ def translate(kind):
             except (ValueError, AssertionError, json.JSONDecodeError) as error:
                 record["error"] = str(error)
                 record["invalid_text_tail"] = text[-500:]
+                print(json.dumps({"kind": kind, "batch": index, "error": "invalid_json", "detail": str(error)[:200], "response_chars": len(text), "seed": seed}), flush=True)
         if record["translations"] is None:
             raise RuntimeError(f"Translation batch {index} failed: {record.get('error')}")
         cache_file.write_text(json.dumps(record, ensure_ascii=False) + "\n")
+        print(json.dumps({"kind": kind, "batch": index, "rows": len(batch), "status": "saved"}), flush=True)
         return record
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -117,8 +122,9 @@ def translate(kind):
         for row in output:
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
     manifest = {
-        "kind": kind, "model": MODEL, "rows": len(output), "batches": len(records),
-        "source": str(source.relative_to(ROOT)), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "kind": kind, "model": MODEL, "rows": len(output), "batches": len(records), "batch_size": batch_size,
+        "source": recorded_source, "archived_source": str(source.relative_to(ROOT)), "source_in_public_package": False,
+        "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "output": str(target.relative_to(ROOT)), "output_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
         "script": "scripts/translate_normalized.py", "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     }

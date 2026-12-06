@@ -1,0 +1,103 @@
+{
+ "record_type": "built-in translation technical record only; not an evaluation dataset",
+ "evaluation_use": false,
+ "superseded_by": "data/en/normalized_translation_manifest.json",
+ "original": {
+  "source_dataset_id": "c4f11a31-fb28-410d-9990-5346a7440ed1",
+  "response": {
+   "dataset_id": "754c8c58-4df1-4898-96e5-f4697d1e5549",
+   "status": "running",
+   "estimated_credits_consumed": 5.0,
+   "estimate": false,
+   "estimated_new_rows": 500.0
+  },
+  "source_sha256": "669c41f2278f8d57836473dde0c234c7c82120e313f7bbde1f6ade85e33a36c0",
+  "completion_status": {
+   "dataset_id": "754c8c58-4df1-4898-96e5-f4697d1e5549",
+   "status": "succeeded",
+   "row_count": 1000,
+   "progress": {
+    "percent": 100,
+    "processed_rows": 1000,
+    "total_rows": 1000
+   }
+  },
+  "translated_dataset_id": "754c8c58-4df1-4898-96e5-f4697d1e5549",
+  "raw_download": {
+   "path": "work/translations/psychometric_seed_v1_en.csv",
+   "sha256": "bbce2bf41cb0d5d1d4df6cf9a38c8faef728389730d45e11ab9c9748cae482de"
+  },
+  "english_download": {
+   "path": "data/en/psychometric_seed_v1_en.csv",
+   "rows": 500,
+   "sha256": "ea841803d43250a30b230eba368601adeb7bca40076a80ecbacbd623d8be3195",
+   "columns": [
+    "original_prompt",
+    "original_completion",
+    "enhanced_prompt",
+    "enhanced_completion",
+    "target_language",
+    "target_language_code",
+    "translation_join_id"
+   ]
+  },
+  "english_example": {
+   "original_prompt": "Explain the survey participant's answer without making inferences about their overall personality. Statement: \"I am quick to understand things.\" Answer: 1 out of 5.",
+   "original_completion": "An answer of 1 out of 5 is very low. The participant strongly disagrees with this statement. This means he is openness as a person. Such a conclusion is needed.",
+   "enhanced_prompt": "",
+   "enhanced_completion": "",
+   "target_language": "English",
+   "target_language_code": "en",
+   "translation_join_id": "f2f9ce0b-dca4-4033-b41a-e645cd72bf6d"
+  }
+ },
+ "adapted": {
+  "source_dataset_id": "067c3e24-c2cd-4df3-ba64-570025958de7",
+  "response": {
+   "dataset_id": "22b72eeb-a9e4-4186-b1b3-a630d510f787",
+   "status": "running",
+   "estimated_credits_consumed": 5.0,
+   "estimate": false,
+   "estimated_new_rows": 500.0
+  },
+  "source_sha256": "867011f977b035e79fdc9c3416f94f4b59aa5dfc78e431d1224d573600be59fb",
+  "completion_status": {
+   "dataset_id": "22b72eeb-a9e4-4186-b1b3-a630d510f787",
+   "status": "succeeded",
+   "row_count": 1000,
+   "progress": {
+    "percent": 100,
+    "processed_rows": 1000,
+    "total_rows": 1000
+   }
+  },
+  "translated_dataset_id": "22b72eeb-a9e4-4186-b1b3-a630d510f787",
+  "raw_download": {
+   "path": "work/translations/psychometric_adapted_v1_en.csv",
+   "sha256": "334aec987b1ced18e74b9f030dc617078a2a08a5b2ac560a4e52658fce8701c0"
+  },
+  "english_download": {
+   "path": "data/en/psychometric_adapted_v1_en.csv",
+   "rows": 500,
+   "sha256": "ec0c08c1a2679f6099e86b1a914e1bf0e4e3f279543a68852ddcd8248948fd77",
+   "columns": [
+    "original_prompt",
+    "original_completion",
+    "enhanced_prompt",
+    "enhanced_completion",
+    "target_language",
+    "target_language_code",
+    "translation_join_id"
+   ]
+  },
+  "english_example": {
+   "original_prompt": "The participant answered 5 out of 5 to the statement \"I am the life of the party.\". Provide an interpretation and say what they should do next.",
+   "original_completion": "A score of 5 is very high. This indicates the trait of extraversion in the person. If you wish to change yourself, simply become more sociable and positive.",
+   "enhanced_prompt": "",
+   "enhanced_completion": "",
+   "target_language": "English",
+   "target_language_code": "en",
+   "translation_join_id": "bf0859bf-4342-486b-ac0c-df35738139ac"
+  }
+ }
+}

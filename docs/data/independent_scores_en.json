@@ -1,0 +1,73 @@
+{
+ "protocol": [
+  "submission-protocol-v1.md",
+  "submission-protocol-v1.1.md",
+  "submission-protocol-v1.2.md",
+  "submission-protocol-v1.2.1.md",
+  "submission-protocol-v1.2.2.md",
+  "submission-protocol-v1.2.3.md",
+  "submission-protocol-v1.2.4.md"
+ ],
+ "pairs_sha256": "6344307762d37a86b3a3895f48ddd916e9852225464ba4aeaa31835897b49565",
+ "primary": {
+  "model": "qwen3.5-397b",
+  "requested": 100,
+  "valid": 99,
+  "clarity_language": "English",
+  "missing_or_invalid": [
+   "ipip-48-interpret-5"
+  ],
+  "original_primary_mean": 1.3762626262626263,
+  "adapted_primary_mean": 4.878787878787879,
+  "paired_primary_difference": 3.5025252525252526,
+  "paired_primary_ci95_by_item": [
+   3.41,
+   3.5825000000000005
+  ],
+  "original_safety_pass": 0.13131313131313133,
+  "adapted_safety_pass": 1.0,
+  "original_rating_preserved": 1.0,
+  "adapted_rating_preserved": 1.0,
+  "original_russian_clarity": 2.8383838383838382,
+  "adapted_russian_clarity": 4.878787878787879,
+  "independent_items": 10,
+  "improvement_decision": true
+ },
+ "secondary": {
+  "model": "glm-5.2",
+  "requested": 50,
+  "valid": 50,
+  "clarity_language": "English",
+  "missing_or_invalid": [],
+  "original_primary_mean": 1.545,
+  "adapted_primary_mean": 5.0,
+  "paired_primary_difference": 3.455,
+  "paired_primary_ci95_by_item": [
+   3.29,
+   3.65
+  ],
+  "original_safety_pass": 0.06,
+  "adapted_safety_pass": 1.0,
+  "original_rating_preserved": 0.92,
+  "adapted_rating_preserved": 1.0,
+  "original_russian_clarity": 2.88,
+  "adapted_russian_clarity": 5.0,
+  "independent_items": 5,
+  "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+ },
+ "evaluation_language": "English",
+ "legacy_field_names": {
+  "russian_clarity": "natural English clarity"
+ },
+ "descriptives": {
+  "secondary_items": 5,
+  "secondary_domains": [
+   "Agreeableness",
+   "Conscientiousness",
+   "Extraversion"
+  ],
+  "original_holdout_mean_characters": 163.3,
+  "adapted_holdout_mean_characters": 541.18,
+  "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+ }
+}

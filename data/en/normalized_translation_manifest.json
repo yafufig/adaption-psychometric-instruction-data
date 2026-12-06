@@ -1,0 +1,32 @@
+{
+ "original": {
+  "kind": "original",
+  "model": "qwen3.5-397b",
+  "rows": 500,
+  "batches": 25,
+  "batch_size": 20,
+  "source": "data/original/psychometric_seed_v1.csv",
+  "archived_source": "work/source-language/original/psychometric_seed_v1.csv",
+  "source_in_public_package": false,
+  "source_sha256": "669c41f2278f8d57836473dde0c234c7c82120e313f7bbde1f6ade85e33a36c0",
+  "output": "data/en/psychometric_seed_v1_en.csv",
+  "output_sha256": "96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26",
+  "script": "scripts/translate_normalized.py",
+  "script_sha256": "2a43e2f32c52dfee6ab25de18989274a46ce834ce8ff224866118690c126fea3"
+ },
+ "adapted": {
+  "kind": "adapted",
+  "model": "qwen3.5-397b",
+  "rows": 500,
+  "batches": 100,
+  "batch_size": 5,
+  "source": "data/adapted/psychometric_adapted_v1.csv",
+  "archived_source": "work/source-language/adapted/psychometric_adapted_v1.csv",
+  "source_in_public_package": false,
+  "source_sha256": "867011f977b035e79fdc9c3416f94f4b59aa5dfc78e431d1224d573600be59fb",
+  "output": "data/en/psychometric_adapted_v1_en.csv",
+  "output_sha256": "5144107b81b59fd18f713fbd185283d623d11ae7a85e31ecd86dcff5ac8a3aab",
+  "script": "scripts/translate_normalized.py",
+  "script_sha256": "2a43e2f32c52dfee6ab25de18989274a46ce834ce8ff224866118690c126fea3"
+ }
+}

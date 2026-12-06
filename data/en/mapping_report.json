@@ -3007,21 +3007,22 @@
   }
  ],
  "raw_columns": [
+  "example_id",
+  "split",
+  "source_item_index",
+  "item_text_en",
+  "domain",
+  "key",
+  "rating",
+  "task_type",
   "prompt",
   "completion",
-  "enhanced_prompt",
-  "enhanced_completion",
-  "domain",
-  "example_id",
-  "item_text_en",
-  "key",
-  "license",
-  "original_context",
-  "persona_injection",
-  "rating",
   "source",
-  "source_item_index",
-  "split",
-  "task_type"
- ]
+  "license",
+  "adapted_prompt",
+  "adapted_completion"
+ ],
+ "content_identity_passed": true,
+ "english_prompt_source": "adapted_prompt",
+ "english_completion_source": "adapted_completion"
 }
