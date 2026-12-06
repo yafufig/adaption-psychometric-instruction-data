@@ -25,6 +25,7 @@ Russian instruction-tuning data for interpreting one questionnaire answer **with
 - **Original dataset:** [`data/original/psychometric_seed_v1.csv`](data/original/psychometric_seed_v1.csv) and [JSONL](data/original/psychometric_seed_v1.jsonl)
 - **Adapted dataset:** [`data/adapted/psychometric_adapted_v1.csv`](data/adapted/psychometric_adapted_v1.csv)
 - **Independent evaluation:** [`data/evaluation/independent_scores.json`](data/evaluation/independent_scores.json) and [detailed results](RESULTS.md)
+- **Requirement checklist:** [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md)
 - **Protocol:** [v1](protocol/submission-protocol-v1.md), [v1.1](protocol/submission-protocol-v1.1.md), and [technical deviations](protocol/run-deviations.md)
 - **Sources and licences:** [DATA_SOURCES.md](DATA_SOURCES.md), [LICENSE.md](LICENSE.md)
 
