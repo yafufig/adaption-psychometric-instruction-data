@@ -98,8 +98,9 @@ def normalize():
             matches.append({"position": position, "matched": False, "score": score})
             continue
         matches.append({"position": position, "matched": True, "score": score, "example_id": original["example_id"]})
-        output.append({**original, "adapted_prompt": first(row, PROMPT_FIELDS),
-                       "adapted_completion": first(row, COMPLETION_FIELDS)})
+        combined = {**original, "adapted_prompt": first(row, PROMPT_FIELDS),
+                    "adapted_completion": first(row, COMPLETION_FIELDS)}
+        output.append({key: trim_lines(value) for key, value in combined.items()})
     with ADAPTED.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(output[0]) if output else list(originals_list[0]) + ["adapted_prompt", "adapted_completion"], lineterminator="\n")
         writer.writeheader()
@@ -327,8 +328,9 @@ def demo_pairs(pairs):
 
 def translate():
     pairs = demo_pairs(read_json(PAIRS))
-    value = [{"example_id": pair["example_id"], "prompt_en": pair["original_prompt"],
-              "original_completion_en": pair["original_completion"],
+    value = [{"example_id": pair["example_id"], "source_item_index": pair["source_item_index"],
+              "domain": pair["domain"], "rating": pair["rating"], "task_type": pair["task_type"],
+              "prompt_en": pair["original_prompt"], "original_completion_en": pair["original_completion"],
               "completion_en": pair["adapted_completion"]} for pair in pairs]
     dump(TRANSLATIONS, value)
     print(json.dumps({"english_demo_examples": len(value)}, indent=1))

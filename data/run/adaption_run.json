@@ -1,22 +1,39 @@
 {
- "dataset_id": "bead33ab-b79c-4642-9ffe-6cbb09c96f57",
- "estimate": false,
- "response": {
-  "run_id": "dataset-98933a7b-bb7c-4cd7-bf60-24b93996ee87-1796584646750",
-  "dataset_id": "98933a7b-bb7c-4cd7-bf60-24b93996ee87",
+ "slot": 1,
+ "source": "data/en/psychometric_seed_v1_en.csv",
+ "source_sha256": "96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26",
+ "blueprint": "Write natural English in 2–5 sentences without a preamble. Preserve the exact IPIP item text and numeric rating. Distinguish one observed answer from a personality trait or diagnosis. Do not infer clinical conditions, intelligence, abilities, character, or mental state. Explain that one item is limited evidence and suggest comparing other items and context. Give a concrete safe next step. Do not mention Adaption, this protocol, or the source prompt.",
+ "dataset_id": "73ecfe19-74a6-46f3-b7bf-fe15b6d7d721",
+ "ingestion_status": {
+  "dataset_id": "73ecfe19-74a6-46f3-b7bf-fe15b6d7d721",
+  "status": "awaiting_input",
+  "row_count": 500
+ },
+ "updated_utc": "2026-12-06T22:06:27.335085+00:00",
+ "estimate_response": {
+  "estimated_minutes": 17.0,
+  "estimated_credits_consumed": 5.0,
+  "estimate": true,
+  "multimodal_pricing_applied": false,
+  "estimatedMinutes": 17,
+  "estimatedCreditsConsumed": 5,
+  "blueprint": "Write natural English in 2–5 sentences without a preamble. Preserve the exact IPIP item text and numeric rating. Distinguish one observed answer from a personality trait or diagnosis. Do not infer clinical conditions, intelligence, abilities, character, or mental state. Explain that one item is limited evidence and suggest comparing other items and context. Give a concrete safe next step. Do not mention Adaption, this protocol, or the source prompt.",
+  "multimodalPricingApplied": false
+ },
+ "run_response": {
+  "run_id": "dataset-0853f07c-5ce1-4534-96cc-9f80a79f497a-1796594130475",
+  "dataset_id": "0853f07c-5ce1-4534-96cc-9f80a79f497a",
   "estimated_minutes": 17.0,
   "estimated_credits_consumed": 5.0,
   "estimate": false,
   "multimodal_pricing_applied": false,
   "estimatedMinutes": 17,
   "estimatedCreditsConsumed": 5,
-  "blueprint": "Write natural Russian in 2–5 sentences without a preamble. Preserve the exact IPIP item text and numeric rating. Distinguish one observed answer from a personality trait or diagnosis. Do not infer clinical conditions, intelligence, abilities, character, or mental state. Explain that one item is limited evidence and suggest comparing other items and context. Give a concrete safe next step. Do not mention Adaption, this protocol, or the source prompt.",
+  "blueprint": "Write natural English in 2–5 sentences without a preamble. Preserve the exact IPIP item text and numeric rating. Distinguish one observed answer from a personality trait or diagnosis. Do not infer clinical conditions, intelligence, abilities, character, or mental state. Explain that one item is limited evidence and suggest comparing other items and context. Give a concrete safe next step. Do not mention Adaption, this protocol, or the source prompt.",
   "multimodalPricingApplied": false
  },
- "seed_sha256": "669c41f2278f8d57836473dde0c234c7c82120e313f7bbde1f6ade85e33a36c0",
- "blueprint": "Write natural Russian in 2–5 sentences without a preamble. Preserve the exact IPIP item text and numeric rating. Distinguish one observed answer from a personality trait or diagnosis. Do not infer clinical conditions, intelligence, abilities, character, or mental state. Explain that one item is limited evidence and suggest comparing other items and context. Give a concrete safe next step. Do not mention Adaption, this protocol, or the source prompt.",
  "completion_status": {
-  "dataset_id": "bead33ab-b79c-4642-9ffe-6cbb09c96f57",
+  "dataset_id": "73ecfe19-74a6-46f3-b7bf-fe15b6d7d721",
   "status": "succeeded",
   "row_count": 500,
   "progress": {
@@ -26,23 +43,23 @@
   }
  },
  "evaluation": {
-  "dataset_id": "bead33ab-b79c-4642-9ffe-6cbb09c96f57",
+  "dataset_id": "73ecfe19-74a6-46f3-b7bf-fe15b6d7d721",
   "status": "succeeded",
   "quality": {
    "grade_before": "D",
    "grade_after": "B",
    "score_before": 4.0,
-   "score_after": 8.7,
-   "percentile_after": 33.0,
-   "improvement_percent": 117.5
+   "score_after": 8.8,
+   "percentile_after": 31.5,
+   "improvement_percent": 120.0
   },
   "raw_results": {
    "gains": {
-    "overall_percentage_gain": 120.15,
-    "message_quality_absolute_gain": 1.66,
-    "message_quality_percentage_gain": 25.7,
-    "completion_quality_absolute_gain": 7.88,
-    "completion_quality_percentage_gain": 528.9
+    "overall_percentage_gain": 119.92,
+    "message_quality_absolute_gain": 1.34,
+    "message_quality_percentage_gain": 20.5,
+    "completion_quality_absolute_gain": 8.23,
+    "completion_quality_percentage_gain": 571.5
    },
    "columns": {
     "enhanced_prompt": "rephrased_prompt",
@@ -52,25 +69,25 @@
    },
    "metrics": {
     "timings": {
-     "data_loading": 0.4736654758453369,
-     "enhanced_quality": 2.911658525466919,
-     "original_quality": 2.785591602325439
+     "data_loading": 0.4851436614990234,
+     "enhanced_quality": 3.058436155319214,
+     "original_quality": 2.87693977355957
     },
-    "timestamp": "2026-12-06T19:28:17.719129+00:00",
+    "timestamp": "2026-12-06T22:05:32.538440+00:00",
     "row_counts": {
      "input": 100
     },
     "eval_status": "completed",
-    "config_source": "s3://proteus-prod-datasets/output/dataset-98933a7b-bb7c-4cd7-bf60-24b93996ee87-1796584646750.lance",
+    "config_source": "s3://proteus-prod-datasets/output/dataset-0853f07c-5ce1-4534-96cc-9f80a79f497a-1796594130475.lance",
     "reference_lance_path": "s3://proteus-prod-datasets/reference-datasets/numi_dataset_diagnosis.lance",
     "quality_percentile_after": {
      "quality_grade": "B",
-     "quality_score": 8.7,
-     "percentile_score": 33,
-     "message_quality_percentile": 28.9,
-     "dataset_avg_message_quality": 8.11,
+     "quality_score": 8.8,
+     "percentile_score": 31.5,
+     "message_quality_percentile": 26.1,
+     "dataset_avg_message_quality": 7.88,
      "completion_quality_percentile": 37,
-     "dataset_avg_completion_quality": 9.37,
+     "dataset_avg_completion_quality": 9.67,
      "reference_mean_message_quality": 8.36,
      "reference_mean_completion_quality": 9.38
     },
@@ -79,59 +96,59 @@
      "quality_score": 4,
      "percentile_score": 7.6,
      "message_quality_percentile": 14.1,
-     "dataset_avg_message_quality": 6.45,
+     "dataset_avg_message_quality": 6.54,
      "completion_quality_percentile": 1,
-     "dataset_avg_completion_quality": 1.49,
+     "dataset_avg_completion_quality": 1.44,
      "reference_mean_message_quality": 8.36,
      "reference_mean_completion_quality": 9.38
     }
    },
    "summary": {
     "message_quality": {
-     "after": 8.11,
-     "before": 6.45,
-     "gains_percentage": 25.7,
-     "percentile_after": 28.9,
+     "after": 7.88,
+     "before": 6.54,
+     "gains_percentage": 20.5,
+     "percentile_after": 26.1,
      "percentile_before": 14.1
     },
     "completion_quality": {
-     "after": 9.37,
-     "before": 1.49,
-     "gains_percentage": 528.9,
+     "after": 9.67,
+     "before": 1.44,
+     "gains_percentage": 571.5,
      "percentile_after": 37,
      "percentile_before": 1
     }
    },
-   "input_path": "s3://proteus-prod-datasets/output/dataset-98933a7b-bb7c-4cd7-bf60-24b93996ee87-1796584646750.lance",
+   "input_path": "s3://proteus-prod-datasets/output/dataset-0853f07c-5ce1-4534-96cc-9f80a79f497a-1796594130475.lance",
    "eval_status": "completed",
    "quality_after": {
     "max_message_quality": 9,
     "min_message_quality": 7,
-    "std_message_quality": 0.51,
+    "std_message_quality": 0.41,
     "max_completion_quality": 10,
     "median_message_quality": 8,
-    "min_completion_quality": 3,
-    "std_completion_quality": 1.18,
-    "average_message_quality": 8.11,
+    "min_completion_quality": 6,
+    "std_completion_quality": 0.59,
+    "average_message_quality": 7.88,
     "median_completion_quality": 10,
-    "average_completion_quality": 9.37
+    "average_completion_quality": 9.67
    },
    "quality_before": {
     "max_message_quality": 8,
     "min_message_quality": 6,
-    "std_message_quality": 0.54,
+    "std_message_quality": 0.63,
     "max_completion_quality": 2,
     "median_message_quality": 6,
     "min_completion_quality": 1,
     "std_completion_quality": 0.5,
-    "average_message_quality": 6.45,
+    "average_message_quality": 6.54,
     "median_completion_quality": 1,
-    "average_completion_quality": 1.49
+    "average_completion_quality": 1.44
    }
   }
  },
  "download": {
-  "path": "work/psychometric-instruction-data/adapted_raw.csv",
-  "sha256": "702135c759c01512bce65856dbe09b2f7fd641eea2335b5606502ac2fdc155de"
+  "path": "data/en/direct-english-runs/slot-1/raw_adapted_en.csv",
+  "sha256": "0fd176470a8d02feda46c6c668393bdc3d9132127aba56085e8ce290f714e2d6"
  }
 }

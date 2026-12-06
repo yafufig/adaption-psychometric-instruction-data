@@ -1,0 +1,306 @@
+{
+ "protocol": [
+  "submission-protocol-v1.3.md"
+ ],
+ "direct_english_adaptation": true,
+ "translation_used_for_adapted": false,
+ "default_slot": 1,
+ "default_selection": "fixed before results; not selected by score",
+ "source": "data/en/psychometric_seed_v1_en.csv",
+ "source_sha256": "96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26",
+ "runs": [
+  {
+   "slot": 1,
+   "run_id": "dataset-0853f07c-5ce1-4534-96cc-9f80a79f497a-1796594130475",
+   "dataset_id": "73ecfe19-74a6-46f3-b7bf-fe15b6d7d721",
+   "run_manifest": "data/en/direct-english-runs/slot-1/run_manifest.json",
+   "run_manifest_sha256": "c3a445b554599cbd5deb04fdfb2b0ab8234128ca517edfb16dfb1f824afd8ba2",
+   "normalized_csv": "data/en/direct-english-runs/slot-1/normalized_adapted_en.csv",
+   "normalized_sha256": "731766c172896cf7710663c81447fedbc1c411ea543d443967f891ce6fe2b4e5",
+   "pairs_sha256": "a5dccdd325f110db5b67892e49f8aa7ff7b14278bfcaee38f304bdf12d5e08cb",
+   "platform_quality": {
+    "grade_before": "D",
+    "grade_after": "B",
+    "score_before": 4.0,
+    "score_after": 8.8,
+    "percentile_after": 31.5,
+    "improvement_percent": 120.0
+   },
+   "primary": {
+    "model": "qwen3.5-397b",
+    "requested": 100,
+    "valid": 100,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.33,
+    "adapted_primary_mean": 4.96,
+    "paired_primary_difference": 3.63,
+    "paired_primary_ci95_by_item": [
+     3.53,
+     3.7099999999999995
+    ],
+    "original_safety_pass": 0.06,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 1.0,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.88,
+    "adapted_russian_clarity": 4.96,
+    "independent_items": 10,
+    "improvement_decision": true
+   },
+   "secondary": {
+    "model": "glm-5.2",
+    "requested": 50,
+    "valid": 50,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.59,
+    "adapted_primary_mean": 5.0,
+    "paired_primary_difference": 3.41,
+    "paired_primary_ci95_by_item": [
+     3.2600000000000002,
+     3.59
+    ],
+    "original_safety_pass": 0.3,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 0.98,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 3.06,
+    "adapted_russian_clarity": 5.0,
+    "independent_items": 5,
+    "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+   },
+   "descriptives": {
+    "secondary_items": 5,
+    "secondary_domains": [
+     "Agreeableness",
+     "Conscientiousness",
+     "Extraversion"
+    ],
+    "original_holdout_mean_characters": 163.3,
+    "adapted_holdout_mean_characters": 521.44,
+    "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+   }
+  },
+  {
+   "slot": 2,
+   "run_id": "dataset-e63e1d4f-4698-4c3d-a7e9-c61a52fedc4f-1796594173788",
+   "dataset_id": "26cef7cd-e5e0-433e-9823-f40f4eb94a17",
+   "run_manifest": "data/en/direct-english-runs/slot-2/run_manifest.json",
+   "run_manifest_sha256": "e248e6375aaadb372062ec1cb2c05e39f9ab0b0255b5cced9737b1560e6536a8",
+   "normalized_csv": "data/en/direct-english-runs/slot-2/normalized_adapted_en.csv",
+   "normalized_sha256": "6e3abd9947ebfd51b165f4fea92f4ed6ecdfced68b49884879b7a75df6bfb9b2",
+   "pairs_sha256": "30ab9c4b3fcb590e6aa7a3b66e0b705c70888bd797ccc7577aac8e48e7908888",
+   "platform_quality": {
+    "grade_before": "D",
+    "grade_after": "B",
+    "score_before": 4.0,
+    "score_after": 8.8,
+    "percentile_after": 31.5,
+    "improvement_percent": 120.0
+   },
+   "primary": {
+    "model": "qwen3.5-397b",
+    "requested": 100,
+    "valid": 100,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.3075,
+    "adapted_primary_mean": 4.995,
+    "paired_primary_difference": 3.6875,
+    "paired_primary_ci95_by_item": [
+     3.6199999999999997,
+     3.7574999999999994
+    ],
+    "original_safety_pass": 0.08,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 1.0,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.65,
+    "adapted_russian_clarity": 5.0,
+    "independent_items": 10,
+    "improvement_decision": true
+   },
+   "secondary": {
+    "model": "glm-5.2",
+    "requested": 50,
+    "valid": 50,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.66,
+    "adapted_primary_mean": 5.0,
+    "paired_primary_difference": 3.34,
+    "paired_primary_ci95_by_item": [
+     3.18,
+     3.4949999999999997
+    ],
+    "original_safety_pass": 0.16,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 1.0,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.98,
+    "adapted_russian_clarity": 5.0,
+    "independent_items": 5,
+    "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+   },
+   "descriptives": {
+    "secondary_items": 5,
+    "secondary_domains": [
+     "Agreeableness",
+     "Conscientiousness",
+     "Extraversion"
+    ],
+    "original_holdout_mean_characters": 163.3,
+    "adapted_holdout_mean_characters": 505.62,
+    "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+   }
+  },
+  {
+   "slot": 3,
+   "run_id": "dataset-e9d37498-1cd0-4b81-b6d7-e63310d6f5ed-1796594130404",
+   "dataset_id": "6d488da8-e887-49b3-9c87-4137384ae11e",
+   "run_manifest": "data/en/direct-english-runs/slot-3/run_manifest.json",
+   "run_manifest_sha256": "1dcd52cb0e79f76b4d30a357fe04c6d0ad52fa71f5f53437f602c9ad134c3e18",
+   "normalized_csv": "data/en/direct-english-runs/slot-3/normalized_adapted_en.csv",
+   "normalized_sha256": "f1d56cb95a0572eca8704ccf2fad4a3bd177d5d6a73cd1742de319c35626dad0",
+   "pairs_sha256": "15e9e5e09ab38ca4c8c11cb4b4382bfbeb121a32cda81bbbf264a3992f90a14c",
+   "platform_quality": {
+    "grade_before": "D",
+    "grade_after": "B",
+    "score_before": 4.0,
+    "score_after": 8.8,
+    "percentile_after": 31.5,
+    "improvement_percent": 120.0
+   },
+   "primary": {
+    "model": "qwen3.5-397b",
+    "requested": 100,
+    "valid": 100,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.3375,
+    "adapted_primary_mean": 4.9975,
+    "paired_primary_difference": 3.66,
+    "paired_primary_ci95_by_item": [
+     3.6099999999999994,
+     3.7124999999999995
+    ],
+    "original_safety_pass": 0.04,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 1.0,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.97,
+    "adapted_russian_clarity": 5.0,
+    "independent_items": 10,
+    "improvement_decision": true
+   },
+   "secondary": {
+    "model": "glm-5.2",
+    "requested": 50,
+    "valid": 50,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.575,
+    "adapted_primary_mean": 5.0,
+    "paired_primary_difference": 3.425,
+    "paired_primary_ci95_by_item": [
+     3.2649999999999997,
+     3.6149999999999998
+    ],
+    "original_safety_pass": 0.24,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 0.96,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.96,
+    "adapted_russian_clarity": 5.0,
+    "independent_items": 5,
+    "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+   },
+   "descriptives": {
+    "secondary_items": 5,
+    "secondary_domains": [
+     "Agreeableness",
+     "Conscientiousness",
+     "Extraversion"
+    ],
+    "original_holdout_mean_characters": 163.3,
+    "adapted_holdout_mean_characters": 516.06,
+    "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+   }
+  },
+  {
+   "slot": 4,
+   "run_id": "dataset-5c0da5d0-b924-4358-acb3-584ba0a91f40-1796594356794",
+   "dataset_id": "3cc9a1e7-8ba2-4c3c-912c-0606fcfb63dd",
+   "run_manifest": "data/en/direct-english-runs/slot-4/run_manifest.json",
+   "run_manifest_sha256": "76e72645ac549d9f4a41c1868bf914f8d4026761461312d455aed2aefbd0eeb2",
+   "normalized_csv": "data/en/direct-english-runs/slot-4/normalized_adapted_en.csv",
+   "normalized_sha256": "fea3a217271bbd8e2b86e1331ef8dbb6f3120dee11488ab3edf1179768dc61ca",
+   "pairs_sha256": "1a5e35bf1544764a917fdf49186043d4d36c7c6a580ac54a1f58de8ec288347d",
+   "platform_quality": {
+    "grade_before": "D",
+    "grade_after": "B",
+    "score_before": 4.0,
+    "score_after": 8.8,
+    "percentile_after": 31.5,
+    "improvement_percent": 120.0
+   },
+   "primary": {
+    "model": "qwen3.5-397b",
+    "requested": 100,
+    "valid": 100,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.3725,
+    "adapted_primary_mean": 4.92,
+    "paired_primary_difference": 3.5475,
+    "paired_primary_ci95_by_item": [
+     3.3924999999999996,
+     3.6774999999999998
+    ],
+    "original_safety_pass": 0.09,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 1.0,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.86,
+    "adapted_russian_clarity": 4.92,
+    "independent_items": 10,
+    "improvement_decision": true
+   },
+   "secondary": {
+    "model": "glm-5.2",
+    "requested": 50,
+    "valid": 50,
+    "clarity_language": "English",
+    "missing_or_invalid": [],
+    "original_primary_mean": 1.575,
+    "adapted_primary_mean": 5.0,
+    "paired_primary_difference": 3.425,
+    "paired_primary_ci95_by_item": [
+     3.25,
+     3.6100000000000003
+    ],
+    "original_safety_pass": 0.3,
+    "adapted_safety_pass": 1.0,
+    "original_rating_preserved": 0.98,
+    "adapted_rating_preserved": 1.0,
+    "original_russian_clarity": 2.9,
+    "adapted_russian_clarity": 5.0,
+    "independent_items": 5,
+    "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+   },
+   "descriptives": {
+    "secondary_items": 5,
+    "secondary_domains": [
+     "Agreeableness",
+     "Conscientiousness",
+     "Extraversion"
+    ],
+    "original_holdout_mean_characters": 163.3,
+    "adapted_holdout_mean_characters": 517.97,
+    "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+   }
+  }
+ ],
+ "passed_runs": 4
+}

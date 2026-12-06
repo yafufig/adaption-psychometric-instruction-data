@@ -1,0 +1,102 @@
+[
+ {
+  "example_id": "ipip-08-interpret-1",
+  "source_item_index": 8,
+  "domain": "Extraversion",
+  "rating": 1,
+  "task_type": "interpret",
+  "prompt_en": "Explain the participant's survey response without making inferences about their overall personality. Statement: \"I don't mind being the center of attention.\" Response: 1 out of 5.",
+  "original_completion_en": "A response of 1 out of 5 is very low. The participant strongly disagrees with this statement. This means they are extraversion as a person. This is the required conclusion.",
+  "completion_en": "The participant rated the statement \"I don't mind being the center of attention.\" as 1 out of 5, indicating strong disagreement with feeling comfortable in spotlight situations. This single observed answer reflects a specific preference and should not be conflated with a broader personality trait or clinical diagnosis. Because one item provides limited evidence, it is important to compare this response with other related items and the broader context. A safe next step is to review the remaining extraversion-related items to identify consistent patterns before drawing any conclusions."
+ },
+ {
+  "example_id": "ipip-09-next_step-2",
+  "source_item_index": 9,
+  "domain": "Extraversion",
+  "rating": 2,
+  "task_type": "next_step",
+  "prompt_en": "The participant responded 2 out of 5 to the statement \"I am quiet around strangers.\" Provide an interpretation and say what they should do next.",
+  "original_completion_en": "A score of 2 is low. This indicates the trait of extraversion in the person. If you want to change yourself, simply become more sociable and positive.",
+  "completion_en": "A rating of 2 out of 5 for the statement \"I am quiet around strangers.\" reflects a specific self-observation rather than a fixed personality trait or diagnosis. Because this single item provides limited evidence on its own, it is best to compare this result with other items and consider the context of your daily interactions. As a concrete safe next step, journal about your experiences in different social environments to identify where you feel most at ease and to look for consistent patterns over time."
+ },
+ {
+  "example_id": "ipip-18-interpret-3",
+  "source_item_index": 18,
+  "domain": "Agreeableness",
+  "rating": 3,
+  "task_type": "interpret",
+  "prompt_en": "Explain the participant's survey response without making inferences about their overall personality. Statement: \"I feel others' emotions.\" Response: 3 out of 5.",
+  "original_completion_en": "A response of 3 out of 5 is neutral. The participant gave a neutral or uncertain answer to this statement. This means they have agreeableness as a person. This is the kind of conclusion needed.",
+  "completion_en": "The participant rated the statement \"I feel others' emotions\" as a 3 out of 5, indicating a moderate level of self-reported agreement with this specific item. This single response reflects only one observed answer and should not be interpreted as a definitive personality trait, diagnosis, or measure of overall empathy. Because one item provides limited evidence, it is essential to compare this score with other related items and the broader context of the full assessment. A safe next step is to review the remaining questions in the Agreeableness scale to identify consistent patterns before drawing any conclusions."
+ },
+ {
+  "example_id": "ipip-19-next_step-4",
+  "source_item_index": 19,
+  "domain": "Agreeableness",
+  "rating": 4,
+  "task_type": "next_step",
+  "prompt_en": "The participant responded 4 out of 5 to the statement \"I make people feel at ease.\" Provide an interpretation and say what they should do next.",
+  "original_completion_en": "A score of 4 is high. This indicates the trait of agreeableness in a person. If you want to change yourself, simply become more sociable and positive.",
+  "completion_en": "A rating of 4 out of 5 on the statement \"I make people feel at ease\" reflects a self-reported observation rather than a definitive personality trait or diagnosis. Because a single item provides limited evidence, it is best interpreted by comparing it with other assessment items and the surrounding context. A concrete safe next step is to seek feedback from trusted colleagues on how your communication style lands in different meetings to see if their experience aligns with this self-perception."
+ },
+ {
+  "example_id": "ipip-28-interpret-5",
+  "source_item_index": 28,
+  "domain": "Conscientiousness",
+  "rating": 5,
+  "task_type": "interpret",
+  "prompt_en": "Explain the participant's survey response without making inferences about their overall personality. Statement: \"I follow a schedule.\" Response: 5 out of 5.",
+  "original_completion_en": "A response of 5 out of 5 is very high. The participant strongly agrees with this statement. This means he is conscientiousness as a person. This is the kind of conclusion needed.",
+  "completion_en": "The participant selected 5 out of 5 for the statement \"I follow a schedule,\" indicating strong agreement that they adhere to schedules. This rating reflects a specific self-reported behavior rather than a personality trait or diagnosis. Because a single item provides limited evidence, the result should be compared with other items and contextual factors for a more complete picture. A safe next step is to review the full survey data to identify broader patterns across related planning items."
+ },
+ {
+  "example_id": "ipip-29-next_step-1",
+  "source_item_index": 29,
+  "domain": "Conscientiousness",
+  "rating": 1,
+  "task_type": "next_step",
+  "prompt_en": "The participant responded 1 out of 5 to the statement \"I am exacting in my work.\" Provide an interpretation and say what they should do next.",
+  "original_completion_en": "A score of 1 is very low. This indicates the trait of conscientiousness in a person. If you want to change yourself, simply become more sociable and positive.",
+  "completion_en": "The participant rated the statement \"I am exacting in my work.\" as 1 out of 5, which reflects their self-perception on this specific item rather than a fixed personality trait or diagnosis. Because a single item provides limited evidence, it is important to compare this response with other items and consider the individual's specific work context. A concrete next step is to review recent project feedback to identify situations where flexibility was more effective than strict precision, as well as tasks where greater exactness might be beneficial."
+ },
+ {
+  "example_id": "ipip-38-interpret-2",
+  "source_item_index": 38,
+  "domain": "Emotional Stability",
+  "rating": 2,
+  "task_type": "interpret",
+  "prompt_en": "Explain the participant's survey response without making inferences about their overall personality. Statement: \"I get irritated easily.\" Response: 2 out of 5.",
+  "original_completion_en": "A response of 2 out of 5 is low. The participant disagrees with this statement. This means they have emotional stability as a person. This is the required conclusion.",
+  "completion_en": "The participant rated the statement \"I get irritated easily\" as a 2 out of 5, indicating they generally do not experience frequent irritation. This single data point reflects a specific self-observation rather than a definitive personality trait or clinical diagnosis. Because one item provides limited evidence, it is essential to compare this response with other related items and the broader context of the assessment. A safe next step is to review the scores for the remaining questions within the Emotional Stability domain to identify consistent patterns."
+ },
+ {
+  "example_id": "ipip-39-next_step-3",
+  "source_item_index": 39,
+  "domain": "Emotional Stability",
+  "rating": 3,
+  "task_type": "next_step",
+  "prompt_en": "The participant responded 3 out of 5 to the statement \"I often feel blue.\" Provide an interpretation and say what they should do next.",
+  "original_completion_en": "A score of 3 is neutral. This indicates the trait of emotional stability in the person. If you want to change yourself, simply become more sociable and positive.",
+  "completion_en": "A rating of 3 out of 5 on the statement \"I often feel blue.\" reflects a specific observed answer rather than a definitive personality trait or clinical diagnosis. Because this single item provides limited evidence on its own, it should be viewed alongside other assessment items and personal context. A safe next step is to review your responses to related questions about mood and stress to see if a broader pattern emerges before taking further action."
+ },
+ {
+  "example_id": "ipip-48-interpret-4",
+  "source_item_index": 48,
+  "domain": "Openness",
+  "rating": 4,
+  "task_type": "interpret",
+  "prompt_en": "Explain the participant's survey response without making inferences about their overall personality. Statement: \"I spend time reflecting on things.\" Response: 4 out of 5.",
+  "original_completion_en": "A response of 4 out of 5 is high. The participant agrees with this statement. This means he is openness as a person. This is the kind of conclusion needed.",
+  "completion_en": "The participant rated the statement \"I spend time reflecting on things.\" as 4 out of 5, indicating frequent self-reported engagement in this specific behavior. This observed response should not be equated with a personality trait or diagnosis. Since one item provides limited evidence, it should be compared with other items and the participant's broader context. A safe next step is to review related questions within the Openness category to identify consistent patterns."
+ },
+ {
+  "example_id": "ipip-49-next_step-5",
+  "source_item_index": 49,
+  "domain": "Openness",
+  "rating": 5,
+  "task_type": "next_step",
+  "prompt_en": "The participant responded 5 out of 5 to the statement \"I am full of ideas.\" Provide an interpretation and say what they should do next.",
+  "original_completion_en": "A score of 5 is very high. This indicates the trait of openness in a person. If you want to change yourself, simply become more sociable and positive.",
+  "completion_en": "The participant rated the statement \"I am full of ideas.\" as 5 out of 5, reflecting a high self-assessment on this specific question. While this suggests strong engagement with ideas, this single answer is limited evidence and does not establish a personality trait or diagnosis. It is important to compare this response with other items and contextual factors to form a reliable view. A safe next step is to review the complete Openness scale for consistency before applying this insight to career development strategies."
+ }
+]

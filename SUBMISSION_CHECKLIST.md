@@ -1,24 +1,25 @@
 # Submission checklist
 
-This file maps the Participant Guide requirements to concrete artifacts in this repository.
+This file maps the Participant Guide requirements to concrete artifacts in the current direct-English repository.
 
 | Requirement | Artifact / status |
 |---|---|
-| Original dataset | `data/en/psychometric_seed_v1_en.csv` and `.jsonl` — 500 prompt/completion pairs |
-| Improved dataset through Adaption | `data/en/psychometric_adapted_v1_normalized_en.csv` and `.jsonl` — 500 ID-matched adapted pairs |
+| Original dataset | `data/en/psychometric_seed_v1_en.csv` and `.jsonl` — 500 English prompt/completion pairs |
+| Improved dataset through Adaption | Four direct English outputs in `data/en/direct-english-runs/slot-1/` through `slot-4/`; each contains raw and normalized English datasets with 500 ID-matched rows |
+| Default improved dataset | `data/en/psychometric_adapted_v1_normalized_en.csv` and `.jsonl` — slot-1, fixed before results rather than selected by score |
 | Underserved language or domain | Cautious psychometric interpretation without personality diagnosis; all public submission content is in English |
 | Use case and intended users | `README.md` — researchers and survey practitioners; exact required behaviour and non-goals |
-| Adaption features, settings and iterations | `data/run/adaption_run.json`: deduplication, prompt rephrasing, concise length, safety categories, frozen Blueprint, one completed run |
-| Before/after evaluation | Platform quality in `data/run/adaption_run.json`; independent blinded A/B scores in `data/en/independent_scores_en.json` |
-| Independent evaluation unit and uncertainty | Ten held-out items, two per Big Five domain; paired cluster bootstrap, 10,000 draws |
-| About 10 sample rows from each version | `data/en/pairs_en.json` — all 100 pairs, plus ten diverse demo examples in `data/en/translated_samples_en.json` |
-| English summary and translated samples | Interactive English view in `docs/index.html` and `data/en/translated_samples_en.json` |
-| README / write-up | `README.md` and `RESULTS.md`: use case, methods, results, limitations, team, reproduction |
-| Source and licence | `DATA_SOURCES.md`, `LICENSE.md`; new generated text is CC BY 4.0, source-item terms are preserved |
-| Demo of assistant and completed work | `docs/index.html`, published through GitHub Pages; English-only Original/Adapted controls and examples |
+| Adaption features, settings and iterations | Four manifests in `data/en/direct-english-runs/`: English Blueprint, deduplication, prompt rephrasing, concise length and safety categories; `scripts/run_english_adaption.py` |
+| Before/after evaluation | Per-run platform quality and independent blinded A/B scores in `data/en/direct-english-scores.json` |
+| Independent evaluation unit and uncertainty | Ten held-out items per run, two per Big Five domain; paired cluster bootstrap, 10,000 draws; repeated runs are not pooled into a larger independent sample |
+| About 10 sample rows from each version | Ten diverse demo examples per run in `demo_samples_en.json`; all 100 pairs per run in `pairs_en.json` |
+| English summary and samples | `README.md`, `RESULTS.md`, `docs/index.html` and all per-run English sample files |
+| README / write-up | `README.md` and `RESULTS.md`: use case, methods, all four results, limitations, team and reproduction |
+| Source and licence | `DATA_SOURCES.md`, `LICENSE.md`; new generated English text is CC BY 4.0, source-item terms are preserved |
+| Demo of assistant and completed work | `docs/index.html`, published through GitHub Pages; slot-1 through slot-4 selector and Original/Adapted controls; no language toggle |
 | Model training | Not run; it is optional and gives no automatic bonus |
 | Public single project link | GitHub repository and GitHub Pages links in `README.md`; checked without authentication |
-| Raw personal/confidential material | Not included: no respondent rows, private records, API keys, API caches, or weights |
+| Raw personal/confidential material | Not included: no respondent rows, private records, API keys, API caches or weights |
 | Account verification | Separate step: registered team email and one PDF of Adaption account screenshots are not replaced by this repository |
 
-The pre-registered decision and every valid holdout result are reported regardless of whether they favour the adapted dataset. Platform score is not used as a substitute for independent evaluation. Under protocol v1.2.4, all public examples and narrative materials are English-only; source-language artifacts remain only in a local archive, without changing any evaluated English text or score.
+Protocol v1.3 pre-registers the four direct runs and fixes slot-1 as the default before results. Every run and every valid holdout outcome is reported regardless of direction. Platform score is not a substitute for independent evaluation. Earlier source-language and translated-adapted artifacts are retained only locally and are not presented as direct English adaptation results.

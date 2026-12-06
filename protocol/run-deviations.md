@@ -23,3 +23,7 @@ A later content audit found that the shared normalizer fell back to original com
 ## 2026-12-07 — English-only publication
 
 After the English scores were computed, the user requested English-only materials. Protocol v1.2.4 removes source-language rows, earlier source-language scores, bilingual demo content and source-generation scripts from the public tree. They remain in a local ignored archive. The English datasets and all 100 evaluated pairs are unchanged, as are the judge caches, pair-file digest, valid denominators and numerical results. No examples are selected or removed on the basis of quality and no judges are rerun for this publication change. Ordered numeric fingerprints without source-language text preserve the adapted-prompt rating check.
+
+## 2026-12-07 — direct English raw whitespace
+
+Recorded before any direct-English judge call. Some direct platform CSV fields contain trailing spaces at line ends. The existing normalizer removes those spaces with `trim_lines`. The direct-run content gate therefore compares normalized text with `trim_lines(raw_field)` and records the number of affected fields. All 500 IDs, item texts, ratings, words and completion content remain unchanged; no rows are dropped and no direct judge scores existed when this check was corrected.

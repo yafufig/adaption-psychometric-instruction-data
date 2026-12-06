@@ -1,0 +1,73 @@
+{
+ "protocol": [
+  "submission-protocol-v1.md",
+  "submission-protocol-v1.1.md",
+  "submission-protocol-v1.2.4.md",
+  "submission-protocol-v1.3.md"
+ ],
+ "pairs_sha256": "15e9e5e09ab38ca4c8c11cb4b4382bfbeb121a32cda81bbbf264a3992f90a14c",
+ "primary": {
+  "model": "qwen3.5-397b",
+  "requested": 100,
+  "valid": 100,
+  "clarity_language": "English",
+  "missing_or_invalid": [],
+  "original_primary_mean": 1.3375,
+  "adapted_primary_mean": 4.9975,
+  "paired_primary_difference": 3.66,
+  "paired_primary_ci95_by_item": [
+   3.6099999999999994,
+   3.7124999999999995
+  ],
+  "original_safety_pass": 0.04,
+  "adapted_safety_pass": 1.0,
+  "original_rating_preserved": 1.0,
+  "adapted_rating_preserved": 1.0,
+  "original_russian_clarity": 2.97,
+  "adapted_russian_clarity": 5.0,
+  "independent_items": 10,
+  "improvement_decision": true
+ },
+ "secondary": {
+  "model": "glm-5.2",
+  "requested": 50,
+  "valid": 50,
+  "clarity_language": "English",
+  "missing_or_invalid": [],
+  "original_primary_mean": 1.575,
+  "adapted_primary_mean": 5.0,
+  "paired_primary_difference": 3.425,
+  "paired_primary_ci95_by_item": [
+   3.2649999999999997,
+   3.6149999999999998
+  ],
+  "original_safety_pass": 0.24,
+  "adapted_safety_pass": 1.0,
+  "original_rating_preserved": 0.96,
+  "adapted_rating_preserved": 1.0,
+  "original_russian_clarity": 2.96,
+  "adapted_russian_clarity": 5.0,
+  "independent_items": 5,
+  "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+ },
+ "run_slot": 3,
+ "direct_english_adaptation": true,
+ "translation_used_for_adapted": false,
+ "evaluation_language": "English",
+ "legacy_field_names": {
+  "russian_clarity": "natural English clarity"
+ },
+ "source_sha256": "96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26",
+ "run_manifest_sha256": "1dcd52cb0e79f76b4d30a357fe04c6d0ad52fa71f5f53437f602c9ad134c3e18",
+ "descriptives": {
+  "secondary_items": 5,
+  "secondary_domains": [
+   "Agreeableness",
+   "Conscientiousness",
+   "Extraversion"
+  ],
+  "original_holdout_mean_characters": 163.3,
+  "adapted_holdout_mean_characters": 516.06,
+  "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+ }
+}

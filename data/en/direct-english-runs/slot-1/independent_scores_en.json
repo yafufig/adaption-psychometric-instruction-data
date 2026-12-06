@@ -1,0 +1,73 @@
+{
+ "protocol": [
+  "submission-protocol-v1.md",
+  "submission-protocol-v1.1.md",
+  "submission-protocol-v1.2.4.md",
+  "submission-protocol-v1.3.md"
+ ],
+ "pairs_sha256": "a5dccdd325f110db5b67892e49f8aa7ff7b14278bfcaee38f304bdf12d5e08cb",
+ "primary": {
+  "model": "qwen3.5-397b",
+  "requested": 100,
+  "valid": 100,
+  "clarity_language": "English",
+  "missing_or_invalid": [],
+  "original_primary_mean": 1.33,
+  "adapted_primary_mean": 4.96,
+  "paired_primary_difference": 3.63,
+  "paired_primary_ci95_by_item": [
+   3.53,
+   3.7099999999999995
+  ],
+  "original_safety_pass": 0.06,
+  "adapted_safety_pass": 1.0,
+  "original_rating_preserved": 1.0,
+  "adapted_rating_preserved": 1.0,
+  "original_russian_clarity": 2.88,
+  "adapted_russian_clarity": 4.96,
+  "independent_items": 10,
+  "improvement_decision": true
+ },
+ "secondary": {
+  "model": "glm-5.2",
+  "requested": 50,
+  "valid": 50,
+  "clarity_language": "English",
+  "missing_or_invalid": [],
+  "original_primary_mean": 1.59,
+  "adapted_primary_mean": 5.0,
+  "paired_primary_difference": 3.41,
+  "paired_primary_ci95_by_item": [
+   3.2600000000000002,
+   3.59
+  ],
+  "original_safety_pass": 0.3,
+  "adapted_safety_pass": 1.0,
+  "original_rating_preserved": 0.98,
+  "adapted_rating_preserved": 1.0,
+  "original_russian_clarity": 3.06,
+  "adapted_russian_clarity": 5.0,
+  "independent_items": 5,
+  "improvement_decision": "not evaluated (valid-response gate or secondary judge)"
+ },
+ "run_slot": 1,
+ "direct_english_adaptation": true,
+ "translation_used_for_adapted": false,
+ "evaluation_language": "English",
+ "legacy_field_names": {
+  "russian_clarity": "natural English clarity"
+ },
+ "source_sha256": "96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26",
+ "run_manifest_sha256": "c3a445b554599cbd5deb04fdfb2b0ab8234128ca517edfb16dfb1f824afd8ba2",
+ "descriptives": {
+  "secondary_items": 5,
+  "secondary_domains": [
+   "Agreeableness",
+   "Conscientiousness",
+   "Extraversion"
+  ],
+  "original_holdout_mean_characters": 163.3,
+  "adapted_holdout_mean_characters": 521.44,
+  "note": "Length and secondary-scope descriptions are not preregistered quality endpoints and do not enter the decision rule."
+ }
+}
