@@ -11,7 +11,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/original/psychometric_seed_v1.csv"
 MANIFEST = ROOT / "data/run/adaption_run.json"
-ADAPTED = ROOT / "data/adapted/psychometric_adapted_v1_raw.csv"
+ADAPTED = ROOT / "work" / "psychometric-instruction-data" / "adapted_raw.csv"
 BLUEPRINT = (
     "Write natural Russian in 2–5 sentences without a preamble. Preserve the exact IPIP item text and numeric rating. "
     "Distinguish one observed answer from a personality trait or diagnosis. Do not infer clinical conditions, "

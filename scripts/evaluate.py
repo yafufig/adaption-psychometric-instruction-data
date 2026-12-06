@@ -15,7 +15,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL = ROOT / "data/original/psychometric_seed_v1.csv"
-RAW_ADAPTED = ROOT / "data/adapted/psychometric_adapted_v1_raw.csv"
+RAW_ADAPTED = ROOT / "work" / "psychometric-instruction-data" / "adapted_raw.csv"
 ADAPTED = ROOT / "data/adapted/psychometric_adapted_v1.csv"
 PAIRS = ROOT / "data/evaluation/pairs.json"
 SCORES = ROOT / "data/evaluation/independent_scores.json"
@@ -80,6 +80,10 @@ def match_row(row, originals, items):
     return candidates[best], scores[best]
 
 
+def trim_lines(value):
+    return "\n".join(line.rstrip() for line in str(value).splitlines())
+
+
 def normalize():
     originals_list = read_csv(ORIGINAL)
     originals = {row["example_id"]: row for row in originals_list}
@@ -97,7 +101,7 @@ def normalize():
     with ADAPTED.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(output[0]) if output else list(originals_list[0]) + ["adapted_prompt", "adapted_completion"], lineterminator="\n")
         writer.writeheader()
-        writer.writerows(output)
+        writer.writerows([{key: trim_lines(value) for key, value in row.items()} for row in output])
     holdout = [row for row in output if row["split"] == "holdout"]
     report = {"raw_rows": len(raw), "matched_rows": len(output), "holdout_matched": len(holdout),
               "match_required": 95, "passed": len(holdout) >= 95, "matches": matches,
@@ -306,10 +310,10 @@ def analyze():
 
 def demo_pairs(pairs):
     selected = []
-    for item_index in sorted({pair["source_item_index"] for pair in pairs}):
+    for position, item_index in enumerate(sorted({pair["source_item_index"] for pair in pairs})):
         group = [pair for pair in pairs if pair["source_item_index"] == item_index]
-        rating = item_index % 5 + 1
-        task = "next_step" if item_index % 2 else "interpret"
+        rating = position % 5 + 1
+        task = "next_step" if position % 2 else "interpret"
         selected.append(next((pair for pair in group if pair["rating"] == rating and pair["task_type"] == task), group[0]))
     return selected
 
