@@ -22,6 +22,7 @@ def main():
 Russian instruction-tuning data for interpreting one questionnaire answer **without turning it into a personality diagnosis**. This is a complete Adaptive Data submission: original and adapted datasets, before/after evaluation, protocol, and an interactive demo.
 
 - **Interactive demo:** {DEMO}
+- **Project repository:** https://github.com/yafufig/adaption-psychometric-instruction-data
 - **Original dataset:** [`data/original/psychometric_seed_v1.csv`](data/original/psychometric_seed_v1.csv) and [JSONL](data/original/psychometric_seed_v1.jsonl)
 - **Adapted dataset:** [`data/adapted/psychometric_adapted_v1.csv`](data/adapted/psychometric_adapted_v1.csv)
 - **Independent evaluation:** [`data/evaluation/independent_scores.json`](data/evaluation/independent_scores.json) and [detailed results](RESULTS.md)
@@ -103,6 +104,7 @@ Only Adaptive Data and judge/translation calls need an API key; inspection of th
 
 - This is a synthetic instruction dataset built from 50 public item texts and five ratings, not a sample of real respondents.
 - The original baseline is deliberately simple and categorical, so improvement can reflect repair of known weaknesses rather than superiority to a stronger authoring process.
+- **Both judges assign the adapted dataset the maximum 5.0 primary score.** This ceiling effect prevents discrimination among stronger alternatives and can also reflect judge preference for a polished adaptive style, not only correctness.
 - Adaptive rewriting changes text quality; it does not establish the accuracy of a future fine-tuned model. No model was trained or externally deployed.
 - LLM judges are not human psychometricians or native-language reviewers. The secondary judge is only a robustness check.
 - All five domains and all ratings are covered, but only ten items enter independent holdout evaluation. Bootstrap intervals remain wide and cannot support a universal claim about every questionnaire.
@@ -141,6 +143,8 @@ Platform quality is supporting evidence, not the primary proof of correctness.
 - Independent items: {primary['independent_items']}.
 - Missing/invalid primary responses: {len(primary['missing_or_invalid'])}.
 - Decision: **{decision_text}**.
+
+**Ceiling warning.** Both judges give the adapted dataset 5.0 on every primary dimension. This is a real reported score under the frozen rubric, but it is also a ceiling: the evaluation cannot distinguish more polished variants, and it does not prove superiority to human editing or a downstream model. The deliberately weak original and model-judge preference must be read alongside the CI.
 
 Secondary judge (glm-5.2, first 50 holdout pairs):
 
