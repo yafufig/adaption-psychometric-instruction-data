@@ -304,13 +304,25 @@ def analyze():
     print(json.dumps(output, ensure_ascii=False, indent=1))
 
 
+def demo_pairs(pairs):
+    selected = []
+    for item_index in sorted({pair["source_item_index"] for pair in pairs}):
+        group = [pair for pair in pairs if pair["source_item_index"] == item_index]
+        rating = item_index % 5 + 1
+        task = "next_step" if item_index % 2 else "interpret"
+        selected.append(next((pair for pair in group if pair["rating"] == rating and pair["task_type"] == task), group[0]))
+    return selected
+
+
 def translate():
-    pairs = read_json(PAIRS)[:10]
+    pairs = demo_pairs(read_json(PAIRS))
     payload = [{"example_id": pair["example_id"], "item_text_en": pair["item_text_en"],
                 "rating": pair["rating"], "task_type": pair["task_type"],
-                "russian_prompt": pair["original_prompt"], "russian_completion": pair["adapted_completion"]} for pair in pairs]
-    prompt = ("Translate each prompt and completion into natural English without changing the item or rating. "
-              "Return only JSON with a top-level key `translations`: a list of objects with `example_id`, `prompt_en`, and `completion_en`.\n\n"
+                "russian_prompt": pair["original_prompt"], "original_completion": pair["original_completion"],
+                "adapted_completion": pair["adapted_completion"]} for pair in pairs]
+    prompt = ("Translate each prompt and both completions into natural English without changing the item or rating. "
+              "Return only JSON with a top-level key `translations`: a list of objects with `example_id`, `prompt_en`, "
+              "`original_completion_en`, and `completion_en`. The last field is the adapted completion.\n\n"
               + json.dumps(payload, ensure_ascii=False))
     client = adaption.Adaption(max_retries=0, timeout=240)
     response = client.chat.completions.create(model=MODELS["qwen"], messages=[{"role": "user", "content": prompt}],
@@ -318,7 +330,7 @@ def translate():
                                               response_format={"type": "json_object"}, reasoning_effort="none", store=False)
     text = response.choices[0].message.content or ""
     value = json.loads(text[text.index("{"):text.rindex("}") + 1])["translations"]
-    assert len(value) == 10 and all({"example_id", "prompt_en", "completion_en"} <= set(row) for row in value)
+    assert len(value) == 10 and all({"example_id", "prompt_en", "original_completion_en", "completion_en"} <= set(row) for row in value)
     dump(TRANSLATIONS, value)
     print(json.dumps(value, ensure_ascii=False, indent=1))
 
