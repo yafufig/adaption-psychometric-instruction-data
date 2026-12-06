@@ -1,0 +1,62 @@
+[
+ {
+  "example_id": "ipip-08-interpret-1",
+  "prompt_en": "Explain the participant's response without making conclusions about their overall personality. Statement: \"I don't mind being the center of attention.\" Response: 1 out of 5.",
+  "original_completion_en": "A response of 1 out of 5 is very low. The participant strongly disagrees with this statement. This means they are an extraverted person. This is the conclusion needed.",
+  "completion_en": "The participant rated the statement \"I don't mind being the center of attention\" as 1 out of 5, indicating disagreement with the statement. This single response records only a specific reaction and does not allow for conclusions about personality traits, character, or the individual's state. Since a single item provides limited evidence, it is important to compare it with other items on the extraversion scale and consider the overall context. It is recommended to analyze the total score across the entire scale and review the participant's full response profile."
+ },
+ {
+  "example_id": "ipip-09-next_step-2",
+  "prompt_en": "The participant responded 2 out of 5 to the statement \"I am quiet around strangers.\" Provide an interpretation and suggest what they should do next.",
+  "original_completion_en": "A rating of 2 is low. This indicates an extraversion trait in the person. If you want to change yourself, just become more sociable and positive.",
+  "completion_en": "A rating of \"2 (out of 5)\" on the statement \"I am quiet around strangers\" suggests a willingness to interact with strangers, which, given the negative correlation, may correspond to higher extraversion. This single response reflects a specific reaction rather than serving as a diagnosis or a stable personality trait. Since one item provides limited data, it is recommended to compare this result with other test responses and analyze the context of social interactions. As a safe next step, try initiating a casual conversation with one new acquaintance and observe your feelings during moments of greatest comfort in communication."
+ },
+ {
+  "example_id": "ipip-18-interpret-3",
+  "prompt_en": "Explain the participant's response without making conclusions about their overall personality. Statement: \"I feel others' emotions.\" Response: 3 out of 5.",
+  "original_completion_en": "A response of 3 out of 5 is neutral. The participant gave a neutral or uncertain answer to this statement. This means they are an agreeable person. This is the conclusion needed.",
+  "completion_en": "Choosing a rating of \"3 out of 5\" for the statement \"I feel others' emotions\" reflects a neutral or moderate position by the participant, who perhaps sometimes shares others' emotions but does not do so constantly. This single response is a specific observation, not an indicator of a stable personality trait or a diagnosis. Since one questionnaire item represents limited evidence, this rating should be compared with other items on the scale and the overall context considered for a more accurate interpretation. A safe next step would be to review the full response profile to form a holistic view."
+ },
+ {
+  "example_id": "ipip-19-next_step-4",
+  "prompt_en": "The participant responded 4 out of 5 to the statement \"I make people feel at ease.\" Provide an interpretation and suggest what they should do next.",
+  "original_completion_en": "A rating of 4 is high. This indicates an agreeableness trait in the person. If you want to change yourself, just become more sociable and positive.",
+  "completion_en": "A response of \"4 out of 5\" to the statement \"I make people feel at ease\" reflects current self-perception rather than defining a personality trait or providing a diagnosis. Since a single test item represents limited evidence, this result should be considered in combination with other responses and the overall context. For further work, it is recommended to analyze the remaining questions on the \"Agreeableness\" scale and request feedback from colleagues regarding your impact on the team atmosphere."
+ },
+ {
+  "example_id": "ipip-28-interpret-5",
+  "prompt_en": "Explain the participant's response without making conclusions about their overall personality. Statement: \"I follow a schedule.\" Response: 5 out of 5.",
+  "original_completion_en": "A response of 5 out of 5 is very high. The participant strongly agrees with this statement. This means they are a conscientious person. This is the conclusion needed.",
+  "completion_en": "Choosing a rating of \"5 out of 5\" for the statement \"I follow a schedule\" indicates that, at the time of completing the questionnaire, the respondent perceives adhering to a routine as a behavior fully characteristic of themselves. It is important to understand that this individual response reflects only a specific self-perception in this situation and is not a diagnosis or an exhaustive characterization of personality. Since one item cannot provide a complete picture, its significance should be evaluated only in conjunction with other responses and the real-life context of the individual. For a more accurate understanding, it is recommended to analyze the responses to the entire Conscientiousness scale to identify general trends."
+ },
+ {
+  "example_id": "ipip-29-next_step-1",
+  "prompt_en": "The participant responded 1 out of 5 to the statement \"I am exacting in my work.\" Provide an interpretation and suggest what they should do next.",
+  "original_completion_en": "A rating of 1 is very low. This indicates a conscientiousness trait in the person. If you want to change yourself, just become more sociable and positive.",
+  "completion_en": "A response of \"1 out of 5\" to the statement \"I am exacting in my work\" indicates that the respondent does not consider themselves demanding regarding details in their work; however, this single response is not a personality trait or a diagnosis. One item provides limited data, so the result should be compared with other responses and the overall work context. As a safe next step, try keeping a brief task journal for a week to track when accuracy is truly critical for the outcome, without demanding immediate changes."
+ },
+ {
+  "example_id": "ipip-38-interpret-2",
+  "prompt_en": "Explain the participant's response without making conclusions about their overall personality. Statement: \"I get irritated easily.\" Response: 2 out of 5.",
+  "original_completion_en": "A response of 2 out of 5 is low. The participant disagrees with this statement. This means they are an emotionally stable person. This is the conclusion needed.",
+  "completion_en": "A rating of \"2 out of 5\" on the statement \"I get irritated easily\" indicates a low level of agreement by the participant with this statement at the time of taking the test. It is important to distinguish this single observed response from a stable personality trait, as it is not a clinical diagnosis or sufficient evidence for conclusions about character. Since one item represents limited evidence, the result should be considered in comparison with other elements of the questionnaire and the overall context. A safe next step would be to analyze the full response profile on the Emotional Stability scale."
+ },
+ {
+  "example_id": "ipip-39-next_step-3",
+  "prompt_en": "The participant responded 3 out of 5 to the statement \"I often feel blue.\" Provide an interpretation and suggest what they should do next.",
+  "original_completion_en": "A rating of 3 is neutral. This indicates an emotional stability trait in the person. If you want to change yourself, just become more sociable and positive.",
+  "completion_en": "A rating of \"3 out of 5\" for the statement \"I often feel blue\" reflects a neutral or moderate position and is merely a single observation, not a stable personality trait or a diagnosis. One questionnaire item serves as limited evidence, so it is important to compare this result with other items on the scale and the overall life context. As a safe next step, it is recommended to keep a mood diary for two weeks to track the dynamics of emotional state without rushing to conclusions."
+ },
+ {
+  "example_id": "ipip-48-interpret-4",
+  "prompt_en": "Explain the participant's response without making conclusions about their overall personality. Statement: \"I spend time reflecting on things.\" Response: 4 out of 5.",
+  "original_completion_en": "A response of 4 out of 5 is high. The participant agrees with this statement. This means they are an open person. This is the conclusion needed.",
+  "completion_en": "A rating of 4 out of 5 on the statement \"I spend time reflecting on things\" means that the participant agrees that they regularly devote time to reflection. This response represents a single observation and does not indicate a stable personality trait or a clinical diagnosis. Since one item provides limited information, it should be compared with other responses and the overall context. A safe next step would be to analyze the aggregate indicators on the Openness scale without drawing hasty conclusions."
+ },
+ {
+  "example_id": "ipip-49-next_step-5",
+  "prompt_en": "The participant responded 5 out of 5 to the statement \"I am full of ideas.\" Provide an interpretation and suggest what they should do next.",
+  "original_completion_en": "A rating of 5 is very high. This indicates an openness trait in the person. If you want to change yourself, just become more sociable and positive.",
+  "completion_en": "The participant rated the statement \"I am full of ideas\" as 5 out of 5, reflecting their subjective self-perception as someone full of ideas. This single response records a specific reaction and does not serve as confirmation of a stable personality trait or a diagnosis. One item provides limited data, so for objectivity, it is important to compare this rating with the remaining elements of the Openness scale and the overall context. As a next step, try listing your recent ideas to assess opportunities for implementing them in current tasks."
+ }
+]
