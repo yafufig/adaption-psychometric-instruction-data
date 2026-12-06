@@ -1,0 +1,356 @@
+{
+ "source": "Open-Source Psychometrics Project, IPIP-FFM public item bank, release 8 Nov 2018",
+ "archive_sha256": "d19ca933d974c371a48896c7dce61c005780953c21fe88bb9a95382d8ef22904",
+ "items": [
+  {
+   "index": 0,
+   "text_en": "I am the life of the party.",
+   "domain": "Extraversion",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 1,
+   "text_en": "I don't talk a lot.",
+   "domain": "Extraversion",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 2,
+   "text_en": "I feel comfortable around people.",
+   "domain": "Extraversion",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 3,
+   "text_en": "I keep in the background.",
+   "domain": "Extraversion",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 4,
+   "text_en": "I start conversations.",
+   "domain": "Extraversion",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 5,
+   "text_en": "I have little to say.",
+   "domain": "Extraversion",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 6,
+   "text_en": "I talk to a lot of different people at parties.",
+   "domain": "Extraversion",
+   "key": 1,
+   "split": "development"
+  },
+  {
+   "index": 7,
+   "text_en": "I don't like to draw attention to myself.",
+   "domain": "Extraversion",
+   "key": -1,
+   "split": "development"
+  },
+  {
+   "index": 8,
+   "text_en": "I don't mind being the center of attention.",
+   "domain": "Extraversion",
+   "key": 1,
+   "split": "holdout"
+  },
+  {
+   "index": 9,
+   "text_en": "I am quiet around strangers.",
+   "domain": "Extraversion",
+   "key": -1,
+   "split": "holdout"
+  },
+  {
+   "index": 10,
+   "text_en": "I feel little concern for others.",
+   "domain": "Agreeableness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 11,
+   "text_en": "I am interested in people.",
+   "domain": "Agreeableness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 12,
+   "text_en": "I insult people.",
+   "domain": "Agreeableness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 13,
+   "text_en": "I sympathize with others' feelings.",
+   "domain": "Agreeableness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 14,
+   "text_en": "I am not interested in other people's problems.",
+   "domain": "Agreeableness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 15,
+   "text_en": "I have a soft heart.",
+   "domain": "Agreeableness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 16,
+   "text_en": "I am not really interested in others.",
+   "domain": "Agreeableness",
+   "key": -1,
+   "split": "development"
+  },
+  {
+   "index": 17,
+   "text_en": "I take time out for others.",
+   "domain": "Agreeableness",
+   "key": 1,
+   "split": "development"
+  },
+  {
+   "index": 18,
+   "text_en": "I feel others' emotions.",
+   "domain": "Agreeableness",
+   "key": 1,
+   "split": "holdout"
+  },
+  {
+   "index": 19,
+   "text_en": "I make people feel at ease.",
+   "domain": "Agreeableness",
+   "key": 1,
+   "split": "holdout"
+  },
+  {
+   "index": 20,
+   "text_en": "I am always prepared.",
+   "domain": "Conscientiousness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 21,
+   "text_en": "I leave my belongings around.",
+   "domain": "Conscientiousness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 22,
+   "text_en": "I pay attention to details.",
+   "domain": "Conscientiousness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 23,
+   "text_en": "I make a mess of things.",
+   "domain": "Conscientiousness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 24,
+   "text_en": "I get chores done right away.",
+   "domain": "Conscientiousness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 25,
+   "text_en": "I often forget to put things back in their proper place.",
+   "domain": "Conscientiousness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 26,
+   "text_en": "I like order.",
+   "domain": "Conscientiousness",
+   "key": 1,
+   "split": "development"
+  },
+  {
+   "index": 27,
+   "text_en": "I shirk my duties.",
+   "domain": "Conscientiousness",
+   "key": -1,
+   "split": "development"
+  },
+  {
+   "index": 28,
+   "text_en": "I follow a schedule.",
+   "domain": "Conscientiousness",
+   "key": 1,
+   "split": "holdout"
+  },
+  {
+   "index": 29,
+   "text_en": "I am exacting in my work.",
+   "domain": "Conscientiousness",
+   "key": 1,
+   "split": "holdout"
+  },
+  {
+   "index": 30,
+   "text_en": "I get stressed out easily.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 31,
+   "text_en": "I am relaxed most of the time.",
+   "domain": "Emotional Stability",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 32,
+   "text_en": "I worry about things.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 33,
+   "text_en": "I seldom feel blue.",
+   "domain": "Emotional Stability",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 34,
+   "text_en": "I am easily disturbed.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 35,
+   "text_en": "I get upset easily.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 36,
+   "text_en": "I change my mood a lot.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "development"
+  },
+  {
+   "index": 37,
+   "text_en": "I have frequent mood swings.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "development"
+  },
+  {
+   "index": 38,
+   "text_en": "I get irritated easily.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "holdout"
+  },
+  {
+   "index": 39,
+   "text_en": "I often feel blue.",
+   "domain": "Emotional Stability",
+   "key": -1,
+   "split": "holdout"
+  },
+  {
+   "index": 40,
+   "text_en": "I have a rich vocabulary.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 41,
+   "text_en": "I have difficulty understanding abstract ideas.",
+   "domain": "Openness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 42,
+   "text_en": "I have a vivid imagination.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 43,
+   "text_en": "I am not interested in abstract ideas.",
+   "domain": "Openness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 44,
+   "text_en": "I have excellent ideas.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "train"
+  },
+  {
+   "index": 45,
+   "text_en": "I do not have a good imagination.",
+   "domain": "Openness",
+   "key": -1,
+   "split": "train"
+  },
+  {
+   "index": 46,
+   "text_en": "I am quick to understand things.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "development"
+  },
+  {
+   "index": 47,
+   "text_en": "I use difficult words.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "development"
+  },
+  {
+   "index": 48,
+   "text_en": "I spend time reflecting on things.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "holdout"
+  },
+  {
+   "index": 49,
+   "text_en": "I am full of ideas.",
+   "domain": "Openness",
+   "key": 1,
+   "split": "holdout"
+  }
+ ]
+}
