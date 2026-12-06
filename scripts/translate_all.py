@@ -22,21 +22,17 @@ def client():
 
 
 def create_dataset(path):
-    data = path.read_bytes()
-    c = client()
-    dataset = c.datasets.create(source={"name": path.name, "file_format": "csv"})
-    response = httpx.put(dataset.upload_instructions.url, content=data)
-    response.raise_for_status()
-    c.datasets.upload.complete_by_id(dataset.dataset_id, file_size_bytes=len(data),
-                                    sha256=hashlib.sha256(data).hexdigest())
+    response = client().datasets.upload_file(str(path), processing_mode="raw",
+                                            column_mapping={"prompt": "prompt", "completion": "completion"})
+    dataset_id = response.dataset_id
     while True:
-        status = c.datasets.get_status(dataset.dataset_id)
+        status = client().datasets.get_status(dataset_id)
         if status.status == "failed":
             raise RuntimeError(f"Ingestion failed: {status.error_data}")
-        if status.row_count is not None:
-            return dataset.dataset_id
+        if status.status == "succeeded":
+            return dataset_id
         import time
-        time.sleep(5)
+        time.sleep(2)
 
 
 def save(value):
