@@ -55,7 +55,7 @@ def save(value):
 def run(estimate):
     dataset_id = create_dataset()
     kwargs = dict(
-        column_mapping={"prompt": "instruction", "completion": "response"},
+        column_mapping={"prompt": "prompt", "completion": "completion"},
         recipe_specification={"recipes": {"deduplication": True, "prompt_rephrase": True}},
         brand_controls={"length": "concise", "safety_categories": ["harassment", "hate"], "blueprint": BLUEPRINT},
         training_type="instruction_dataset",
