@@ -16,7 +16,7 @@ This file maps the Participant Guide requirements to concrete artifacts in the c
 | English summary and samples | `README.md`, `RESULTS.md`, `docs/index.html` and all per-run English sample files |
 | README / write-up | `README.md` and `RESULTS.md`: use case, methods, all four results, limitations, team and reproduction |
 | Source and licence | `DATA_SOURCES.md`, `LICENSE.md`; new generated English text is CC BY 4.0, source-item terms are preserved |
-| Demo of assistant and completed work | `docs/index.html`, published through GitHub Pages; slot-1 through slot-4 selector and Original/Adapted controls; no language toggle |
+| Demo of assistant and completed work | `docs/index.html`, published through GitHub Pages; slot-1 through slot-4 selector and Original/Adapted controls; **Image lab** with 16 procedural renderers, profile/rating controls, L6 overrides, local phrase commands, PNG atlas and settings export; no language toggle or backend |
 | Model training | Not run; it is optional and gives no automatic bonus |
 | Public single project link | GitHub repository and GitHub Pages links in `README.md`; checked without authentication |
 | Raw personal/confidential material | Not included: no respondent rows, private records, API keys, API caches or weights |
