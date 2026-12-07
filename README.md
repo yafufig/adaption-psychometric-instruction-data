@@ -31,7 +31,7 @@ See [RESULTS.md](RESULTS.md) for missing-response IDs, safety/rating outcomes, r
 
 ## Demo and downloads
 
-The demo opens on **adapted English from slot-1**. Use the run selector to compare all four direct outputs, switch Original/Adapted, and filter by domain, rating or text. Every run has a downloadable English CSV and aggregate score JSON. There is no hidden backend or live model call. **Image lab** adds 16 procedural renderers (L0–L6 and L4 v1–v5), editable profile/rating parameters, 13 L6 visual-channel overrides, local phrase commands, a PNG atlas and settings export. It is a deterministic browser implementation, not a byte-for-byte reproduction of the Python research renders or a new model evaluation.
+The demo opens on **adapted English from slot-1**. Use the run selector to compare all four direct outputs, switch Original/Adapted, and filter by domain, rating or text. Every run has a downloadable English CSV and aggregate score JSON. There is no hidden backend or live model call. **Image lab** adds 16 procedural renderers (L0–L6 and L4 v1–v5), editable profile/rating parameters, 13 L6 visual-channel overrides, selectable quick actions, a PNG atlas and settings export. It is a deterministic browser implementation, not a byte-for-byte reproduction of the Python research renders or a new model evaluation.
 
 ## Reproduce
 

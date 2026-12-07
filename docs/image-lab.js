@@ -161,9 +161,9 @@
     schedule();
   }
 
-  function applyCommand() {
-    const text = $("lab-command").value.toLowerCase().trim();
-    if (!text) return;
+  function applyAction() {
+    const action = $("lab-action").value;
+    if (!action) {$("lab-command-status").textContent = "Choose an action from the list first.";return;}
     const messages = [];
     const set = (key, value, label) => {state.profile[key] = value;messages.push(label);};
     const visual = (key, value, label) => {
@@ -173,58 +173,53 @@
       const input = $(`lab-override-${key}`);input.value = value;input.dispatchEvent(new Event("input", {bubbles: true}));
       messages.push(label);
     };
-    const highLow = (pattern, key, high, low, label) => {
-      if (new RegExp(pattern).test(text)) set(key, 0.85, `${label} → high`);
-      if (low && new RegExp(low).test(text)) set(key, -0.85, `${label} → low`);
+    const actions = {
+      "high-e": () => set("E", 0.85, "E → high"),
+      "low-e": () => set("E", -0.85, "E → low"),
+      "high-a": () => set("A", 0.85, "A → high"),
+      "low-a": () => set("A", -0.85, "A → low"),
+      "high-es": () => set("ES", 0.85, "ES → high"),
+      "low-es": () => set("ES", -0.85, "ES → low"),
+      "high-o": () => set("O", 0.85, "O → high"),
+      "low-o": () => set("O", -0.85, "O → low"),
+      "high-extremity": () => set("extremity", 0.85, "extremity → high"),
+      "low-extremity": () => set("extremity", -0.85, "extremity → low"),
+      "high-acq": () => set("acquiescence", 0.85, "acquiescence → high"),
+      "low-acq": () => set("acquiescence", -0.85, "acquiescence → low"),
+      "more-gloss": () => visual("gloss", 0.9, "gloss → 0.90"),
+      "matte": () => visual("gloss", 0.1, "gloss → 0.10"),
+      "more-fur": () => visual("fur", 0.9, "fur → 0.90"),
+      "hairless": () => visual("fur", 0, "fur → 0"),
+      "more-objects": () => visual("count", 0.85, "count → high"),
+      "fewer-objects": () => visual("count", 0.15, "count → low"),
+      "rounder": () => visual("roundness", 0.9, "roundness → 0.90"),
+      "spiky": () => visual("roundness", 0.1, "roundness → 0.10"),
+      "more-points": () => visual("points", 0.9, "points → high"),
+      "fewer-points": () => visual("points", 0.1, "points → low"),
+      "more-irregular": () => visual("irregularity", 0.9, "irregularity → 0.90"),
+      "less-irregular": () => visual("irregularity", 0.1, "irregularity → 0.10"),
+      "brighter": () => visual("brightness", 0.85, "brightness → 0.85"),
+      "darker": () => visual("brightness", 0.15, "brightness → 0.15"),
+      "more-colour": () => {
+        visual("saturation", 0.85, "saturation → 0.85");visual("variety", 0.85, "variety → 0.85");
+      },
+      "muted": () => {
+        visual("saturation", 0.2, "saturation → 0.20");visual("variety", 0.2, "variety → 0.20");
+      },
+      "warmer": () => visual("warmth", 0.85, "warmth → 0.85"),
+      "cooler": () => visual("warmth", 0.15, "warmth → 0.15"),
+      "bigger": () => visual("size", 0.85, "size → 0.85"),
+      "smaller": () => visual("size", 0.15, "size → 0.15"),
+      "more-merging": () => visual("merging", 0.9, "merging → 0.90"),
+      "less-merging": () => visual("merging", 0.05, "merging → 0.05"),
+      "light-background": () => visual("background", 0.85, "background → 0.85"),
+      "dark-background": () => visual("background", 0.15, "background → 0.15"),
+      "anti": () => {state.mapping = "anti";$("lab-mapping").value = "anti";messages.push("mapping = anti");},
+      "congruent": () => {state.mapping = "congruent";$("lab-mapping").value = "congruent";messages.push("mapping = congruent");},
+      "average": () => {applyPreset("average");messages.push("reset to average");},
     };
-    if (/\baverage\b|\breset\b/.test(text)) {applyPreset("average");messages.push("reset to average");}
-    highLow(/high extraversion|high e\b|more extraverted|more outgoing/, "E", null, null, "E");
-    if (/low extraversion|low e\b|less extraverted|more reserved/.test(text)) set("E", -0.85, "E → low");
-    highLow(/high agreeableness|high a\b|more agreeable/, "A", null, null, "A");
-    if (/low agreeableness|low a\b|less agreeable/.test(text)) set("A", -0.85, "A → low");
-    highLow(/high emotional stability|high es\b|more emotionally stable|less anxious/, "ES", null, null, "ES");
-    if (/low emotional stability|low es\b|less emotionally stable|more anxious/.test(text)) set("ES", -0.85, "ES → low");
-    highLow(/high openness|high o\b|more open/, "O", null, null, "O");
-    if (/low openness|low o\b|less open/.test(text)) set("O", -0.85, "O → low");
-    if (/more extreme|more extreme answers|higher extremity/.test(text)) set("extremity", 0.85, "extremity → high");
-    if (/fewer extreme|less extreme|lower extremity/.test(text)) set("extremity", -0.85, "extremity → low");
-    if (/more agreement|higher acquiescence|higher agreement bias/.test(text)) set("acquiescence", 0.85, "acquiescence → high");
-    if (/less agreement|lower acquiescence|lower agreement bias/.test(text)) set("acquiescence", -0.85, "acquiescence → low");
-    if (/gloss|shiny/.test(text)) visual("gloss", 0.9, "gloss → 0.90");
-    if (/matte|not glossy/.test(text)) visual("gloss", 0.1, "gloss → 0.10");
-    if (/fur|furry|hairy/.test(text)) visual("fur", 0.9, "fur → 0.90");
-    if (/hairless|no fur/.test(text)) visual("fur", 0, "fur → 0");
-    if (/more objects|more shapes|increase count/.test(text)) visual("count", 0.85, "count → high");
-    if (/fewer objects|fewer shapes|decrease count/.test(text)) visual("count", 0.15, "count → low");
-    if (/round|smooth shape/.test(text)) visual("roundness", 0.9, "roundness → 0.90");
-    if (/spiky|angular/.test(text)) visual("roundness", 0.1, "roundness → 0.10");
-    if (/more points|more symmetry/.test(text)) visual("points", 0.9, "points → high");
-    if (/fewer points|less symmetry/.test(text)) visual("points", 0.1, "points → low");
-    if (/more irregular|more jagged|more ragged/.test(text)) visual("irregularity", 0.9, "irregularity → 0.90");
-    if (/less irregular|smoother|less ragged/.test(text)) visual("irregularity", 0.1, "irregularity → 0.10");
-    if (/brighter|more brightness/.test(text)) visual("brightness", 0.85, "brightness → 0.85");
-    if (/darker|less brightness/.test(text)) visual("brightness", 0.15, "brightness → 0.15");
-    if (/more colour|more color|more saturation|colourful|colorful/.test(text)) {
-      visual("saturation", 0.85, "saturation → 0.85");visual("variety", 0.85, "variety → 0.85");
-    }
-    if (/muted|less colour|less color|desaturate/.test(text)) {
-      visual("saturation", 0.2, "saturation → 0.20");visual("variety", 0.2, "variety → 0.20");
-    }
-    if (/warmer|warm colour|warm color/.test(text)) visual("warmth", 0.85, "warmth → 0.85");
-    if (/cooler|cool colour|cool color/.test(text)) visual("warmth", 0.15, "warmth → 0.15");
-    if (/bigger|larger|increase size/.test(text)) visual("size", 0.85, "size → 0.85");
-    if (/smaller|decrease size/.test(text)) visual("size", 0.15, "size → 0.15");
-    if (/more merging|more blend|metaball/.test(text)) visual("merging", 0.9, "merging → 0.90");
-    if (/less merging|separate objects/.test(text)) visual("merging", 0.05, "merging → 0.05");
-    if (/light background|bright background/.test(text)) visual("background", 0.85, "background → 0.85");
-    if (/dark background/.test(text)) visual("background", 0.15, "background → 0.15");
-    const seed = text.match(/seed\s*[:=]?\s*(\d+)/);
-    if (seed) {state.seed = Number(seed[1]);$("lab-seed").value = state.seed;messages.push(`seed = ${state.seed}`);}
-    const nuisance = text.match(/nuisance\s*[:=]?\s*(0(?:\.\d+)?|1(?:\.0+)?)/);
-    if (nuisance) {state.nuisance = Number(nuisance[1]);$("lab-nuisance").value = state.nuisance;messages.push(`nuisance = ${state.nuisance}`);}
-    if (/anti-congruent|anti mapping|reversed mapping|reverse mapping/.test(text)) {state.mapping = "anti";$("lab-mapping").value = "anti";messages.push("mapping = anti");}
-    if (/congruent mapping/.test(text)) {state.mapping = "congruent";$("lab-mapping").value = "congruent";messages.push("mapping = congruent");}
-    $("lab-command-status").textContent = messages.length ? `Applied: ${messages.join("; ")}.` : "No supported phrase found. Try “high E, low A, more gloss, fewer objects, seed 7”.";
+    if (actions[action]) actions[action]();
+    $("lab-command-status").textContent = `Applied: ${action}.`;
     refreshProfileControls();
     schedule();
   }
@@ -324,8 +319,8 @@
     $("lab-mapping").addEventListener("change", event => {state.mapping = event.target.value;schedule();});
     $("lab-history").addEventListener("change", () => {updateItemLabels();schedule();});
     $("lab-method-filter").addEventListener("change", schedule);
-    $("lab-apply-command").addEventListener("click", applyCommand);
-    $("lab-command").addEventListener("keydown", event => {if (event.key === "Enter") applyCommand();});
+    $("lab-apply-action").addEventListener("click", applyAction);
+    $("lab-action").addEventListener("change", applyAction);
     $("lab-download-settings").addEventListener("click", downloadSettings);
     $("lab-download-atlas").addEventListener("click", downloadAtlas);
     $("lab-derive").addEventListener("click", () => applyPreset("from-ratings"));
