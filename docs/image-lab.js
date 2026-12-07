@@ -339,6 +339,7 @@
       $("tab-results").classList.remove("active");$("tab-lab").classList.add("active");
       schedule();
     });
+    if (new URLSearchParams(window.location.search).get("lab") === "1") $("tab-lab").click();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
