@@ -1,0 +1,22 @@
+{
+ "1": {
+  "rows": 800,
+  "pass": 784,
+  "pass_share": 0.98
+ },
+ "2": {
+  "rows": 800,
+  "pass": 782,
+  "pass_share": 0.9775
+ },
+ "3": {
+  "rows": 800,
+  "pass": 787,
+  "pass_share": 0.98375
+ },
+ "4": {
+  "rows": 800,
+  "pass": 784,
+  "pass_share": 0.98
+ }
+}

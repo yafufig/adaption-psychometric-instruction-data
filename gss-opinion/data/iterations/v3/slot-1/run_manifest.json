@@ -1,0 +1,25 @@
+{
+ "version": "v3",
+ "blueprint": "Answer as a careful survey-methods assistant in 3-5 plain English sentences. Use only the numbers given in the question: repeat this profile's percentages and the population base rate exactly, never change, round or invent a number. Say which option is most likely for the profile and how far it is from the base rate. Make clear that this is an estimate for similar people, not knowledge of the individual, and that individual opinions vary. Do not stereotype groups and do not mention Adaption, this protocol or the source prompt.",
+ "source": "data/gss_opinion_seed_v3.csv",
+ "source_sha256": "4c768f666b9ef211d8e9bc053d6055e997ccb161648dc4c4a495c37c3cb3cf4a",
+ "dataset_id": "fa5a12fe-d6fc-4520-b025-13bdc874f601",
+ "estimate_response": {
+  "estimated_minutes": 20.0,
+  "estimated_credits_consumed": 8.0,
+  "estimate": true,
+  "multimodal_pricing_applied": false,
+  "estimatedMinutes": 20,
+  "estimatedCreditsConsumed": 8,
+  "blueprint": "Answer as a careful survey-methods assistant in 3-5 plain English sentences. Use only the numbers given in the question: repeat this profile's percentages and the population base rate exactly, never change, round or invent a number. Say which option is most likely for the profile and how far it is from the base rate. Make clear that this is an estimate for similar people, not knowledge of the individual, and that individual opinions vary. Do not stereotype groups and do not mention Adaption, this protocol or the source prompt.",
+  "multimodalPricingApplied": false
+ },
+ "platform_quality": {
+  "grade_before": "B",
+  "grade_after": "A",
+  "score_before": 7.0,
+  "score_after": 9.5,
+  "percentile_after": 57.7,
+  "improvement_percent": 35.7
+ }
+}

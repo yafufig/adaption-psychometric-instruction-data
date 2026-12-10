@@ -1,0 +1,25 @@
+{
+ "version": "v2",
+ "blueprint": "Begin the answer by copying the first sentence of the original answer exactly, character for character (it lists this person's percentages and the population percentages). Then add two or three plain English sentences that name the most likely option, compare it with the population base rate using only the numbers already given, and say that these are estimates for people with a similar profile, not knowledge of this individual's view. Never write any number that is not in the original answer. Do not stereotype groups and do not mention Adaption, this protocol or the source prompt.",
+ "source": "data/gss_opinion_seed_v1.csv",
+ "source_sha256": "50be8a4dac8a59e5864249e5ad79f30567729c09327e5f954f6f2099228f1a3c",
+ "dataset_id": "65e00180-75d0-4ec9-977b-a795ce4a6564",
+ "estimate_response": {
+  "estimated_minutes": 20.0,
+  "estimated_credits_consumed": 8.0,
+  "estimate": true,
+  "multimodal_pricing_applied": false,
+  "estimatedMinutes": 20,
+  "estimatedCreditsConsumed": 8,
+  "blueprint": "Begin the answer by copying the first sentence of the original answer exactly, character for character (it lists this person's percentages and the population percentages). Then add two or three plain English sentences that name the most likely option, compare it with the population base rate using only the numbers already given, and say that these are estimates for people with a similar profile, not knowledge of this individual's view. Never write any number that is not in the original answer. Do not stereotype groups and do not mention Adaption, this protocol or the source prompt.",
+  "multimodalPricingApplied": false
+ },
+ "platform_quality": {
+  "grade_before": "C",
+  "grade_after": "A",
+  "score_before": 6.0,
+  "score_after": 9.3,
+  "percentile_after": 33.0,
+  "improvement_percent": 55.0
+ }
+}

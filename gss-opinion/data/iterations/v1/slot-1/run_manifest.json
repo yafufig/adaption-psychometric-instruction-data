@@ -1,0 +1,25 @@
+{
+ "version": null,
+ "blueprint": "Answer as a careful survey-methods assistant in 3-5 plain English sentences. Keep every percentage for this person's options exactly as given and keep the population percentages exactly as given; never change, round or invent numbers. Say which option is most likely and how it compares with the population base rate. Make clear that these are estimates for people with a similar profile, not knowledge of this individual's actual view, and that individual opinions vary. Do not stereotype groups and do not mention Adaption, this protocol or the source prompt.",
+ "source": "data/gss_opinion_seed_v1.csv",
+ "source_sha256": "50be8a4dac8a59e5864249e5ad79f30567729c09327e5f954f6f2099228f1a3c",
+ "dataset_id": "c96e1ed2-7ce4-4e5f-b718-0b42fae2919d",
+ "estimate_response": {
+  "estimated_minutes": 20.0,
+  "estimated_credits_consumed": 8.0,
+  "estimate": true,
+  "multimodal_pricing_applied": false,
+  "estimatedMinutes": 20,
+  "estimatedCreditsConsumed": 8,
+  "blueprint": "Answer as a careful survey-methods assistant in 3-5 plain English sentences. Keep every percentage for this person's options exactly as given and keep the population percentages exactly as given; never change, round or invent numbers. Say which option is most likely and how it compares with the population base rate. Make clear that these are estimates for people with a similar profile, not knowledge of this individual's actual view, and that individual opinions vary. Do not stereotype groups and do not mention Adaption, this protocol or the source prompt.",
+  "multimodalPricingApplied": false
+ },
+ "platform_quality": {
+  "grade_before": "C",
+  "grade_after": "A",
+  "score_before": 6.0,
+  "score_after": 9.0,
+  "percentile_after": 33.0,
+  "improvement_percent": 50.0
+ }
+}

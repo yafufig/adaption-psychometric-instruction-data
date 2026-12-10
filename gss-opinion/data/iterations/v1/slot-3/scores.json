@@ -1,0 +1,141 @@
+{
+ "slot": 3,
+ "rows": 800,
+ "numeric_fidelity_share": 0.17375,
+ "brier_seed": 0.44579250000000004,
+ "brier_adapted_parsed": 0.4965975274725275,
+ "adapted_parsed_share": 0.91,
+ "brier_adapted_minus_seed": {
+  "mean": 0.050154945054945055,
+  "ci95": [
+   0.030812727701381985,
+   0.06974788791393167
+  ]
+ },
+ "brier_population_base_rate": 0.510192,
+ "judge-glm-5.2": {
+  "n": 200,
+  "seed_mean": 3.71,
+  "adapted_mean": 2.405,
+  "diff": -1.305,
+  "ci95": [
+   -1.655,
+   -0.955
+  ]
+ },
+ "judge-qwen3.5-397b": {
+  "n": 199,
+  "seed_mean": 2.9447236180904524,
+  "adapted_mean": 2.979899497487437,
+  "diff": 0.035175879396984924,
+  "ci95": [
+   -0.3015075376884422,
+   0.37185929648241206
+  ]
+ },
+ "platform_evaluation": {
+  "dataset_id": "d1c49f4a-bc36-4a8e-ae88-a2f9c0656a62",
+  "status": "succeeded",
+  "quality": {
+   "grade_before": "C",
+   "grade_after": "B",
+   "score_before": 5.0,
+   "score_after": 8.9,
+   "percentile_after": 19.2,
+   "improvement_percent": 78.0
+  },
+  "raw_results": {
+   "gains": {
+    "overall_percentage_gain": 34.7,
+    "message_quality_absolute_gain": 0.12,
+    "message_quality_percentage_gain": 1.4,
+    "completion_quality_absolute_gain": 4.46,
+    "completion_quality_percentage_gain": 103.2
+   },
+   "columns": {
+    "enhanced_prompt": "original_prompt",
+    "original_prompt": "original_prompt",
+    "enhanced_completion": "final_completion",
+    "original_completion": "original_completion"
+   },
+   "metrics": {
+    "timings": {
+     "data_loading": 0.509934663772583,
+     "enhanced_quality": 1.78336501121521,
+     "original_quality": 2.030988454818726
+    },
+    "timestamp": "2026-12-10T04:12:15.754114+00:00",
+    "row_counts": {
+     "input": 100
+    },
+    "eval_status": "completed",
+    "config_source": "s3://proteus-prod-datasets/output/dataset-aaf3c6e3-dbbd-4252-af22-1597124f62ca-1796874549558.lance",
+    "reference_lance_path": "s3://proteus-prod-datasets/reference-datasets/numi_dataset_diagnosis.lance",
+    "quality_percentile_after": {
+     "quality_grade": "B",
+     "quality_score": 8.9,
+     "percentile_score": 19.2,
+     "message_quality_percentile": 28.9,
+     "dataset_avg_message_quality": 9,
+     "completion_quality_percentile": 9.4,
+     "dataset_avg_completion_quality": 8.78,
+     "reference_mean_message_quality": 8.36,
+     "reference_mean_completion_quality": 9.38
+    },
+    "quality_percentile_before": {
+     "quality_grade": "C",
+     "quality_score": 6.6,
+     "percentile_score": 15.3,
+     "message_quality_percentile": 28.9,
+     "dataset_avg_message_quality": 8.88,
+     "completion_quality_percentile": 1.6,
+     "dataset_avg_completion_quality": 4.32,
+     "reference_mean_message_quality": 8.36,
+     "reference_mean_completion_quality": 9.38
+    }
+   },
+   "summary": {
+    "message_quality": {
+     "after": 9,
+     "before": 8.88,
+     "gains_percentage": 1.4,
+     "percentile_after": 28.9,
+     "percentile_before": 28.9
+    },
+    "completion_quality": {
+     "after": 8.78,
+     "before": 4.32,
+     "gains_percentage": 103.2,
+     "percentile_after": 9.4,
+     "percentile_before": 1.6
+    }
+   },
+   "input_path": "s3://proteus-prod-datasets/output/dataset-aaf3c6e3-dbbd-4252-af22-1597124f62ca-1796874549558.lance",
+   "eval_status": "completed",
+   "quality_after": {
+    "max_message_quality": 9,
+    "min_message_quality": 9,
+    "std_message_quality": 0,
+    "max_completion_quality": 10,
+    "median_message_quality": 9,
+    "min_completion_quality": 2,
+    "std_completion_quality": 2.62,
+    "average_message_quality": 9,
+    "median_completion_quality": 10,
+    "average_completion_quality": 8.78
+   },
+   "quality_before": {
+    "max_message_quality": 9,
+    "min_message_quality": 8,
+    "std_message_quality": 0.33,
+    "max_completion_quality": 8,
+    "median_message_quality": 9,
+    "min_completion_quality": 2,
+    "std_completion_quality": 2.1,
+    "average_message_quality": 8.88,
+    "median_completion_quality": 3.5,
+    "average_completion_quality": 4.32
+   }
+  }
+ }
+}
