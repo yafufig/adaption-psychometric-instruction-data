@@ -12,6 +12,10 @@ This package contains **four direct English Adaptive Data runs** for interpretin
 
 **Default run: `slot-1`, fixed before seeing results.** It is not the run with the highest score. All four runs use the same 500 English source rows, source SHA-256 `96fc66fa98f471bbc80ffa61d807c8ed2ef2a6b2de3ed1dca28439fdaa7d2f26`, and the same English Blueprint. Slot labels identify technical runs only; no credentials are published.
 
+## Scientific basis: why the assistant must be cautious
+
+This dataset is the applied side of a research preprint by the same author: **Dmitrii Iarochkin, "Poor respondents, useful priors: language models against a fair rival in sealed survey tests"** (preprint v1.9, December 2026; [short PDF](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-short-v1.9.pdf), [full PDF](https://github.com/yafufig/text-vs-cohort-clean/releases/download/v1.9/text-vs-cohort-full-v1.9.pdf), [code and data](https://github.com/yafufig/text-vs-cohort-clean)). In sealed, pre-registered tests on 5,600 respondents, hosted and fine-tuned language models predicted a person's unseen questionnaire answers worse than a regression on the same answers, and often worse than the item average. All 13 published Twin-2K-500 digital twins (GPT-4.1, Gemini-2.5-Flash and others) were less accurate than copying the person's own earlier answer. What the models do know is how questionnaire items relate: used as a prior, their judged item correlations helped small samples. This is why the assistant in this dataset interprets one answer cautiously, keeps the item and rating, and does not infer a personality profile or a diagnosis from it.
+
 ## Intended use
 
 The intended users are researchers and survey practitioners interpreting a respondent's answer to one public IPIP statement. The assistant should preserve the item and rating, distinguish limited evidence from a personality or clinical inference, and suggest a safe next step. It does not score personality and is not a diagnostic, medical or high-stakes decision tool.
@@ -63,4 +67,4 @@ Repeat with slots 2, 3 and 4 for the complete comparison. Provider calls can inc
 
 ## Team and licence
 
-Solo project: **GitHub @yafufig**. New generated English text and demo are offered under **CC BY 4.0**. IPIP statements retain their original terms; see [DATA_SOURCES.md](DATA_SOURCES.md) and [LICENSE.md](LICENSE.md). No personal records, credentials, API caches or model weights are published.
+Solo project: **Dmitrii Iarochkin (GitHub @yafufig)**. New generated English text and demo are offered under **CC BY 4.0**. IPIP statements retain their original terms; see [DATA_SOURCES.md](DATA_SOURCES.md) and [LICENSE.md](LICENSE.md). No personal records, credentials, API caches or model weights are published.

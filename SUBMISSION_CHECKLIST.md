@@ -14,7 +14,7 @@ This file maps the Participant Guide requirements to concrete artifacts in the c
 | Independent evaluation unit and uncertainty | Ten held-out items per run, two per Big Five domain; paired cluster bootstrap, 10,000 draws; repeated runs are not pooled into a larger independent sample |
 | About 10 sample rows from each version | Ten diverse demo examples per run in `demo_samples_en.json`; all 100 pairs per run in `pairs_en.json` |
 | English summary and samples | `README.md`, `RESULTS.md`, `docs/index.html` and all per-run English sample files |
-| README / write-up | `README.md` and `RESULTS.md`: use case, methods, all four results, limitations, team and reproduction |
+| README / write-up | `README.md` and `RESULTS.md`: use case, methods, all four results, limitations, team and reproduction; scientific basis linked to the author's preprint (README, section "Scientific basis") |
 | Source and licence | `DATA_SOURCES.md`, `LICENSE.md`; new generated English text is CC BY 4.0, source-item terms are preserved |
 | Demo of assistant and completed work | `docs/index.html`, published through GitHub Pages; slot-1 through slot-4 selector and Original/Adapted controls; **Image lab** with 16 procedural renderers, profile/rating controls, L6 overrides, selectable quick actions, PNG atlas and settings export; no language toggle or backend |
 | Model training | Not run; it is optional and gives no automatic bonus |
@@ -23,3 +23,5 @@ This file maps the Participant Guide requirements to concrete artifacts in the c
 | Account verification | Separate step: registered team email and one PDF of Adaption account screenshots are not replaced by this repository |
 
 Protocol v1.3 pre-registers the four direct runs and fixes slot-1 as the default before results. Every run and every valid holdout outcome is reported regardless of direction. Platform score is not a substitute for independent evaluation. Earlier source-language and translated-adapted artifacts are retained only locally and are not presented as direct English adaptation results.
+
+Deadline (extended by the organisers): **15 December 2026, 11:59 PM IST**. Submit once, on one platform (Unstop or the Hackyard app).
