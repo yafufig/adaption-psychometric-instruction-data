@@ -18,7 +18,7 @@ This dataset is the applied side of a research preprint by the same author: **Dm
 
 ## Second dataset: GSS opinion explainer
 
-[`gss-opinion/`](gss-opinion/README.md) holds 800 rows built from real GSS 2021–22 profiles. A cross-fitted cohort model supplies calibrated opinion probabilities, and Adaptive Data teaches an assistant to explain them. Three Blueprint iterations moved the share of answers with faithful numbers from 30 % to 98 %, and both blinded judges rated v3 better than the seed in all four runs. The first two iterations are documented as a negative result: the platform's quality score rose while the numbers were silently rewritten.
+[`gss-opinion/`](gss-opinion/README.md) holds 800 rows built from real GSS 2021–22 profiles. A cross-fitted cohort model supplies calibrated opinion probabilities, and Adaptive Data teaches an assistant to explain them. Three Blueprint iterations raised the share of answers that pass the numeric gate (every profile percentage stated, no invented numbers) from 30 % to 98 %; all profile and population percentages appear in about 60 % of v3 answers, because many compare only the most likely option with the population, and both blinded judges rated v3 better than the seed in all four runs. The first two iterations are documented as a negative result: the platform's quality score rose while the numbers were silently rewritten.
 
 ## Intended use
 
